@@ -8,5 +8,4 @@
 - Permitir a consulta ao histórico de atendimentos.
 - Enviar lembretes de consultas para os pacientes.
 - Permitir que pacientes registrem medicamentos que precisam tomar.
-- Permitir o cadastro de horários e frequência semanal para o uso de medicamentos.
 - Enviar notificações para lembrar os pacientes de tomar seus medicamentos.
