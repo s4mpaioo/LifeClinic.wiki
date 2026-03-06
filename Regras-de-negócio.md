@@ -1,4 +1,3 @@
-Regras de negócio:
 
 Rdn1 – Identificação do paciente  
 Cada paciente deve possuir um CPF para identificação no sistema.
