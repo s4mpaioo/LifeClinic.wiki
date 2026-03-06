@@ -14,7 +14,7 @@ Então o sistema deve registrar o paciente com sucesso
 RF2 – Agendamento de Consulta
 
 Classificação: Funcional
-Referência: RdN3, HdU2
+Referência: Regra de Negócio 3, História de Usuário 2
 
 Descrição
 
@@ -29,6 +29,5 @@ Então o sistema deve registrar a consulta na agenda
 RF3 – Registro de Prontuário
 
 Classificação: Funcional
-Referência: RdN4, RdN5, HdU3
+Referência: Regra de Negócio 4, Regra de Negócio 5, Historia de Usuário 3
 
-Descrição
