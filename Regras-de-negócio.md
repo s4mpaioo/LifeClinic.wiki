@@ -22,3 +22,6 @@ Somente médicos autorizados podem visualizar ou editar informações do registr
 
 Rdn8 – Lembretes de consultas  
 O sistema deve enviar mensagens aos pacientes lembrando sobre consultas agendadas.
+
+Rdn9 – Confirmação de consulta  
+O paciente deve poder confirmar o comparecimento à consulta antes do horário agendado.
