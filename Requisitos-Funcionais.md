@@ -2,7 +2,7 @@ RF1 – Cadastro de Paciente
 
 Classificação: Funcional
 
-Referência: Regra de Negócio 1, Regra de Negócio 2, História de Usuário 1
+Referência: Regra de Negócio 1, Regra de Negócio 2, História de Usuário 2.
 
 Descrição:
 O sistema deve permitir o cadastro de pacientes contendo informações como nome, CPF, telefone, endereço e data de nascimento.
@@ -16,7 +16,7 @@ RF2 – Agendamento de Consulta
 
 Classificação: Funcional
 
-Referências: Regra de Negócio 3, História de Usuário 2.
+Referências: Regra de Negócio 3, Regra de Negócio 4, História de Usuário 2.
 
 Descrição:
 
@@ -32,7 +32,7 @@ RF3 – Registro de Prontuário
 
 Classificação: Funcional.
 
-Referências: Regra de Negócio 4, Regra de Negócio 5, Regra de Negócio 7, Historia de Usuário 1.
+Referências: Regra de Negócio 6, Regra de Negócio 7, Historia de Usuário 1.
 
 Descrição:
 
@@ -47,7 +47,7 @@ RF4 – Cadastro de Medicamentos.
 
 Classificação: Funcional
 
-Referências: Regra de Negócio 2, Regra de Negócio 7, Historia de Usuário 3.
+Referências: Regra de Negócio 2, Historia de Usuário 3.
 
 Descrição:
 
