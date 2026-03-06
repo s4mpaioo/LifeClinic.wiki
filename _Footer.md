@@ -1,10 +1,10 @@
 Regras de negócio:
 
 Rdn1 – Identificação do paciente
-Cada paciente deve possuir um CPF para identificação no sistema.
+ Cada paciente deve possuir um CPF para identificação no sistema.
 
 Rdn2 – Cadastro prévio
-Para que um paciente possa agendar consultas ou registrar medicamentos, ele deve estar previamente cadastrado no sistema.
+ Para que um paciente possa agendar consultas ou registrar medicamentos, ele deve estar previamente cadastrado no sistema.
 
 Rdn3 – Agenda médica
 Cada médico deve possuir uma agenda com seus horários disponíveis para atendimento.
