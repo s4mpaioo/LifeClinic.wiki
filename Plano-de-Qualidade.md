@@ -3,7 +3,7 @@
 Com base no modelo de qualidade da ISO 25010, foram selecionados alguns atributos considerados relevantes para o sistema LifeClinic, sendo esses: 
 
 - Segurança  
-A segurança é essencial para proteger os dados pessoais e informações médicas dos pacientes. O sistema deve garantir que apenas usuários autorizados possam acessar ou modificar essas informações.
+A segurança é importante para proteger os dados pessoais e informações médicas dos pacientes. O sistema deve garantir que apenas usuários autorizados possam acessar ou modificar essas informações.
 
 - Usabilidade  
 O sistema será utilizado por recepcionistas e médicos durante suas atividades. Por isso, a interface deve ser simples, e fácil de utilizar, permitindo que as tarefas sejam realizadas de forma rápida e eficiente.
