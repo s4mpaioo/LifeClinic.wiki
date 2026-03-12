@@ -13,3 +13,6 @@ O sistema deve funcionar de forma estável, garantindo que informações importa
 
 - Eficiência de desempenho  
 O sistema deve apresentar respostas rápidas durante seu uso, como consulta de agendas, cadastro de pacientes e acesso aos registro, evitando atrasos no fluxo de trabalho.
+
+Como tais métodos seriam aplicados em um cenário real?  
+Em um cenário real, seriam realizados testes e monitoramento constante para avaliar o desempenho, a confiabilidade e a segurança do sistema ao longo de seu uso.
