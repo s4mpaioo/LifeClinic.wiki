@@ -17,7 +17,7 @@ O sistema deve apresentar respostas rápidas durante seu uso, como consulta de a
 - Como tais métodos seriam aplicados em um cenário real?  
 Em um cenário real, irão ser realizados testes e monitoramento constante para avaliar o desempenho, a confiabilidade e a segurança do sistema ao longo de seu uso.
 
-# 2.1 Ferramentas ou procedimentos de medição
+# 2.1 Descrição das métricas utilizadas.
 
 Pastas:
 Mede a quantidade de arquivos de código presentes no projeto, ajuda a acompanhar a evolução da estrutura e identificar coisas no geral do sistema.
