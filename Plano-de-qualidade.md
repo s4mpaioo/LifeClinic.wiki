@@ -44,3 +44,27 @@ Durante o uso, será observado se os usuários conseguem utilizar o sistema sem 
 A análise de qualidade de código pode ser feita utilizando ferramentas que verificam possíveis erros, duplicação de código ou problemas de organização no software.
 
 Uma das ferramentas que podem ser utilizadas para isso é o SonarQube, que permite analisar o código e gerar relatórios sobre a qualidade do software.
+
+# 2.2 Ferramentas ou Procedimentos de Medição # 
+
+Para apoiar a avaliação da qualidade do sistema, serão utilizadas algumas ferramentas e procedimentos de medição.
+
+## Postman ## 
+
+### O Postman será utilizado para enviar requisições ao sistema e medir o tempo de resposta das funcionalidades principais. Dessa forma, será possível avaliar a eficiência de desempenho do sistema. ### 
+
+## Planilhas de Teste ## 
+
+### Planilhas serão utilizadas para registrar os resultados dos testes funcionais. Nelas serão anotados a funcionalidade testada, o resultado esperado e o resultado obtido, facilitando o acompanhamento da qualidade do sistema. ### 
+
+## SonarQube ## 
+
+### O SonarQube será utilizado para analisar automaticamente o código-fonte do sistema. A ferramenta permite identificar possíveis bugs, duplicação de código e vulnerabilidades, contribuindo para melhorar a manutenibilidade e a segurança do software. ### 
+
+## Questionários de Usabilidade ## 
+
+### Após os testes de usabilidade, os participantes poderão responder a questionários simples sobre a facilidade de uso do sistema. Esses dados ajudam a avaliar a experiência do usuário. ### 
+
+## Métodos utilizados em ambiente profissional ## 
+
+### Em um ambiente profissional, também poderiam ser utilizados testes de carga e ferramentas de monitoramento contínuo, que simulam vários usuários utilizando o sistema ao mesmo tempo e acompanham métricas de desempenho em tempo real. ### 
