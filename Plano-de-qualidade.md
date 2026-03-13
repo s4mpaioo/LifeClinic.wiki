@@ -19,31 +19,38 @@ Em um cenário real, irão ser realizados testes e monitoramento constante para 
 
 # 2.1 Ferramentas ou procedimentos de medição
 
-Para garantir a qualidade do sistema LifeClinic, serão utilizados alguns procedimentos e ferramentas que ajudam a verificar se o sistema está funcionando corretamente, se é fácil de usar e se apresenta um bom desempenho.
+Pastas:
+Mede a quantidade de arquivos de código presentes no projeto, ajuda a acompanhar a evolução da estrutura e identificar coisas no geral do sistema.
 
-### # Testes Funcionais
+Funçoes:
+Representa o número de funções existentes no código fonte. Auxilia na análise da modularização do sistema.
 
-Os testes funcionais serão realizados para verificar se as funcionalidades do sistema estão funcionando conforme os requisitos definidos. Serão criados casos de teste baseados nos requisitos funcionais, como cadastro de pacientes, agendamento de consultas, registro de prontuários e cadastro de medicamentos.
+Complexidade:
+Indica o nível de complexidade do código, quanto maior a complexidade, maior a dificuldade de manutenção e de testes.
 
-Esses testes poderão ser realizados manualmente, utilizando planilhas para registrar os resultados dos testes e verificar se o sistema apresenta o comportamento esperado.
+comentadas no código:
+Refere-se à densidade de linhas comentadas no código, avalia o nível de documentação interna do software que facilita a manutenção e a compreensão.
 
-### # Testes de Desempenho
+Linhas de código duplicadas:
+A duplicação pode indicar problemas de reutilização.
 
-Os testes de desempenho servem para avaliar o tempo de resposta do sistema ao executar determinadas ações, como cadastrar um paciente ou agendar uma consulta.
+Cobertura:
+Basicamente é o percentual de código executado durante os testes automatizados, indica o nível de verificação das funcionalidades do sistema.
 
-Ferramentas como o postman podem ser utilizadas para simular requisições ao sistema e verificar se o tempo de resposta está dentro do esperado.
+NCLOC:
+É a quantidade de linhas de código que não são comentários. Isso permite que voce consiga ver o tamanho real do código.
 
-### # Testes de Usabilidade
+Testes:
+Mede a quantidade de testes que foram usados, como o teste de integração e unitário. Demonstra o nível de validação do sistema
 
-Os testes de usabilidade têm como objetivo verificar se o sistema é fácil de usar para os usuários. Para isso, algumas pessoas podem ser convidadas a utilizar o sistema e realizar tarefas simples, como agendar uma consulta ou cadastrar um medicamento.
+Testes errados:
+É a quantidade de testes que falharam, basicamente foram testes que não foi executado como o esperado.
 
-Durante o uso, será observado se os usuários conseguem utilizar o sistema sem dificuldades, além da coleta de feedback sobre a experiência de uso.
+Tempo de execução:
+Tempo total de execução dos testes automatizados, ajuda a avaliar a eficiência do processo de testes.
 
-### # Análise de Qualidade de Código
-
-A análise de qualidade de código pode ser feita utilizando ferramentas que verificam possíveis erros, duplicação de código ou problemas de organização no software.
-
-Uma das ferramentas que podem ser utilizadas para isso é o SonarQube, que permite analisar o código e gerar relatórios sobre a qualidade do software.
+Segurança:
+Ele avalia o nível de segurança do código, objetivo da métrica é manter o resultado como esperado, sem críticas. Considerando falhas e vulnerabilidades.
 
 # 2.2 Ferramentas ou Procedimentos de Medição # 
 
