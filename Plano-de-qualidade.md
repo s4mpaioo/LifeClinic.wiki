@@ -1,4 +1,4 @@
-1.1 Identificação dos atributos relevantes
+# 1.1 Identificação dos atributos relevantes
 
 Com base no modelo de qualidade da ISO 25010, foram selecionados alguns atributos considerados relevantes para o sistema LifeClinic, sendo esses: 
 
@@ -17,29 +17,29 @@ O sistema deve apresentar respostas rápidas durante seu uso, como consulta de a
 - Como tais métodos seriam aplicados em um cenário real?  
 Em um cenário real, irão ser realizados testes e monitoramento constante para avaliar o desempenho, a confiabilidade e a segurança do sistema ao longo de seu uso.
 
-2.1 Ferramentas ou procedimentos de medição
+# 2.1 Ferramentas ou procedimentos de medição
 
 Para garantir a qualidade do sistema LifeClinic, serão utilizados alguns procedimentos e ferramentas que ajudam a verificar se o sistema está funcionando corretamente, se é fácil de usar e se apresenta um bom desempenho.
 
-# Testes Funcionais
+### # Testes Funcionais
 
 Os testes funcionais serão realizados para verificar se as funcionalidades do sistema estão funcionando conforme os requisitos definidos. Serão criados casos de teste baseados nos requisitos funcionais, como cadastro de pacientes, agendamento de consultas, registro de prontuários e cadastro de medicamentos.
 
 Esses testes poderão ser realizados manualmente, utilizando planilhas para registrar os resultados dos testes e verificar se o sistema apresenta o comportamento esperado.
 
-# Testes de Desempenho
+### # Testes de Desempenho
 
 Os testes de desempenho servem para avaliar o tempo de resposta do sistema ao executar determinadas ações, como cadastrar um paciente ou agendar uma consulta.
 
 Ferramentas como o postman podem ser utilizadas para simular requisições ao sistema e verificar se o tempo de resposta está dentro do esperado.
 
-# Testes de Usabilidade
+### # Testes de Usabilidade
 
 Os testes de usabilidade têm como objetivo verificar se o sistema é fácil de usar para os usuários. Para isso, algumas pessoas podem ser convidadas a utilizar o sistema e realizar tarefas simples, como agendar uma consulta ou cadastrar um medicamento.
 
 Durante o uso, será observado se os usuários conseguem utilizar o sistema sem dificuldades, além da coleta de feedback sobre a experiência de uso.
 
-# Análise de Qualidade de Código
+### # Análise de Qualidade de Código
 
 A análise de qualidade de código pode ser feita utilizando ferramentas que verificam possíveis erros, duplicação de código ou problemas de organização no software.
 
