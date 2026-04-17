@@ -34,7 +34,7 @@
 | Busca | Busca lenta | Baixa usabilidade | Consulta pesada | 5 | 6 | 6 | 180 | Teste de desempenho |
 | Segurança | Sessão expira cedo demais | Interrupção de uso | Timeout incorreto | 5 | 5 | 5 | 125 | Teste de sessão |
 | Segurança | Usuário acessa dados indevidos | Violação de LGPD | Permissão falha | 10 | 3 | 7 | 210 | Teste de autorização |
-| Backup | Dados não restauram | Perda crítica | Backup inválido | 10 | 2 | 8 | 160 | Teste de restauração |
+| Backup | Dados não restauram | Perda crítica | Backup inválido | 10 | 2 | 8 | 160 | Teste de restauracao |
 
 ---
 
