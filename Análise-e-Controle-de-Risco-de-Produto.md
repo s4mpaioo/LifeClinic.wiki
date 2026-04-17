@@ -33,7 +33,7 @@
 | Busca | Pesquisa não retorna paciente | Retrabalho | Índice com erro | 6 | 5 | 4 | 120 | Teste de busca |
 | Busca | Busca lenta | Baixa usabilidade | Consulta pesada | 5 | 6 | 6 | 180 | Teste de desempenho |
 | Segurança | Sessão expira cedo demais | Interrupção de uso | Timeout incorreto | 5 | 5 | 5 | 125 | Teste de sessão |
-| Segurança | Usuário acessa dados indevidos | Violação de LGPD | Permissão falha | 10 | 3 | 7 | 210 | Teste de autorização |
+| Segurança | Usuário acessa dados indevidos | Violação de LGPD | Permissão falha | 10 | 3 | 7 | 210 | Teste de autorizaçao |
 | Backup | Dados não restauram | Perda crítica | Backup inválido | 10 | 2 | 8 | 160 | Teste de restauracao |
 
 ---
