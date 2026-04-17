@@ -1,6 +1,4 @@
-# Análise e Controle de Risco de Produto
-
-## Tabela FMEA – LifeClinic
+## Tabela FMEA
 
  Escala utilizada:  
  Severidade (S), Ocorrência (O), Detecção (D): 1 a 10  
@@ -41,7 +39,7 @@
 
 ---
 
-## Matriz FMEA (Severidade × Ocorrência)
+## Matriz FMEA
 
 ### Riscos Altos
 - Consulta em horário ocupado (225)
