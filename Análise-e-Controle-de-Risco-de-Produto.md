@@ -1,3 +1,5 @@
+Tabela FMEA
+
 Função: Envio de lembretes  
 Falha: Lembrete não enviado  
 Efeito: Paciente esquece consulta  
