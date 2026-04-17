@@ -6,7 +6,7 @@
  Severidade (S), Ocorrência (O), Detecção (D): 1 a 10  
  RPN = S × O × D
 
-| Função | Modo de Falha | Efeito | Causa | S | O | D | RPN | Ação Recomendada |
+| Funçao | Modo de Falha | Efeito | Causa | S | O | D | RPN | Ação Recomendada |
 |---|---|---|---|---|---|---|---|---|
 | Login | Usuário não consegue entrar | Acesso bloqueado | Erro de validação | 8 | 4 | 3 | 96 | Teste de autenticação |
 | Login | Senha aceita incorretamente | Falha de segurança | Regra inválida | 10 | 3 | 5 | 150 | Teste de credenciais |
