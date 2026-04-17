@@ -13,7 +13,7 @@
 | Agendamento | Consulta em horário ocupado | Conflito de agenda | Regra falha | 9 | 5 | 5 | 225 | Teste de conflito de agenda |
 | Agendamento | Consulta não registrada | Perda de atendimento | Erro de gravação | 9 | 4 | 4 | 144 | Teste de salvar consulta |
 | Agendamento | Data passada aceita | Agendamento inválido | Falta de regra | 6 | 5 | 3 | 90 | Teste de data |
-| Agendamento | Cancelamento não funciona | Agenda incorreta | Bug no status | 7 | 4 | 4 | 112 | Teste de cancelamento |
+| Agendamento | Cancelamento não funciona | Agenda incorreta | Bug no status | 7 | 4 | 4 | 112 | Teste de anulaçao |
 | Agendamento | Consulta some da agenda | Falha de visualização | Erro de listagem | 8 | 3 | 5 | 120 | Teste de listagem |
 | Prontuário | Histórico não carrega | Médico sem informação | Erro de consulta | 9 | 4 | 5 | 180 | Teste de busca de prontuário |
 | Prontuário | Dados errados exibidos | Diagnóstico incorreto | Associação errada | 10 | 3 | 6 | 180 | Teste de vínculo paciente |
