@@ -9,7 +9,7 @@
 | Login | Senha aceita incorretamente | Falha de segurança | Regra inválida | 10 | 3 | 5 | 150 | Teste de credenciais |
 | Cadastro de Paciente | Dados não são salvos | Perda de cadastro | Erro no banco | 8 | 4 | 4 | 128 | Teste de persistência |
 | Cadastro de Paciente | CPF duplicado | Dados inconsistentes | Falta validação | 7 | 5 | 4 | 140 | Teste de unicidade |
-| Cadastro de Paciente | Campos obrigatórios vazios | Cadastro incompleto | Validação ausente | 6 | 6 | 3 | 108 | Teste de formulário |
+| Cadastro de Paciente | Campos obrigatórios vazios | Cadastro incompleto | Validação ausente | 6 | 6 | 3 | 108 | Teste de formulario |
 | Agendamento | Consulta em horário ocupado | Conflito de agenda | Regra falha | 9 | 5 | 5 | 225 | Teste de conflito de agenda |
 | Agendamento | Consulta não registrada | Perda de atendimento | Erro de gravação | 9 | 4 | 4 | 144 | Teste de salvar consulta |
 | Agendamento | Data passada aceita | Agendamento inválido | Falta de regra | 6 | 5 | 3 | 90 | Teste de data |
