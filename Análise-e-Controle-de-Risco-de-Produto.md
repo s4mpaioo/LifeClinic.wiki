@@ -2,8 +2,7 @@
 
  Escala utilizada:  
  Severidade (S), Ocorrência (O), Detecção (D): 1 a 10  
- RPN = S × O × D
-
+ 
 | Funçao | Modo de Falha | Efeito | Causa | S | O | D | RPN | Ação Recomendada |
 |---|---|---|---|---|---|---|---|---|
 | Login | Usuário não consegue entrar | Acesso bloqueado | Erro de validação | 8 | 4 | 3 | 96 | Teste de autenticação |
