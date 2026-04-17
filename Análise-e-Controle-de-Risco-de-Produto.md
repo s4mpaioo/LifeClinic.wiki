@@ -18,7 +18,7 @@
 | Prontuário | Histórico não carrega | Médico sem informação | Erro de consulta | 9 | 4 | 5 | 180 | Teste de busca de prontuario |
 | Prontuário | Dados errados exibidos | Diagnóstico incorreto | Associação errada | 10 | 3 | 6 | 180 | Teste de vínculo paciente |
 | Prontuário | Edição não salva | Dados perdidos | Erro de update | 8 | 4 | 4 | 128 | Teste de ediçao |
-| Prontuário | Campo de texto corta conteúdo | Informação incompleta | Limite de campo | 7 | 4 | 5 | 140 | Teste de tamanho de texto |
+| Prontuário | Campo de texto exclui conteúdo | Informação incompleta | Limite de campo | 7 | 4 | 5 | 140 | Teste de extensao de texto |
 | Tratamento | Tratamento não vincula paciente | Controle perdido | FK incorreta | 8 | 4 | 5 | 160 | Teste de relacionamento |
 | Tratamento | Status incorreto | Acompanhamento errado | Regra falha | 7 | 5 | 5 | 175 | Teste de fluxo de status |
 | Tratamento | Datas trocadas | Cronograma errado | Conversão de data | 7 | 4 | 4 | 112 | Teste de datas |
