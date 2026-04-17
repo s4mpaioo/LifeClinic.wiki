@@ -5,7 +5,7 @@
  
 | Funçao | Modo de Falha | Efeito | Causa | S | O | D | RPN | Ação Recomendada |
 |---|---|---|---|---|---|---|---|---|
-| Login | Usuário não consegue entrar | Acesso bloqueado | Erro de validação | 8 | 4 | 3 | 96 | Teste de autenticação |
+| Login | Usuário não consegue entrar | Acesso bloqueado | Erro de validação | 8 | 4 | 3 | 96 | Teste de autenticaçao |
 | Login | Senha aceita incorretamente | Falha de segurança | Regra inválida | 10 | 3 | 5 | 150 | Teste de credenciais |
 | Cadastro de Paciente | Dados não são salvos | Perda de cadastro | Erro no banco | 8 | 4 | 4 | 128 | Teste de persistência |
 | Cadastro de Paciente | CPF duplicado | Dados inconsistentes | Falta validação | 7 | 5 | 4 | 140 | Teste de unicidade |
@@ -15,24 +15,24 @@
 | Agendamento | Data passada aceita | Agendamento inválido | Falta de regra | 6 | 5 | 3 | 90 | Teste de data |
 | Agendamento | Cancelamento não funciona | Agenda incorreta | Bug no status | 7 | 4 | 4 | 112 | Teste de anulaçao |
 | Agendamento | Consulta some da agenda | Falha de visualização | Erro de listagem | 8 | 3 | 5 | 120 | Teste de listagem |
-| Prontuário | Histórico não carrega | Médico sem informação | Erro de consulta | 9 | 4 | 5 | 180 | Teste de busca de prontuário |
+| Prontuário | Histórico não carrega | Médico sem informação | Erro de consulta | 9 | 4 | 5 | 180 | Teste de busca de prontuario |
 | Prontuário | Dados errados exibidos | Diagnóstico incorreto | Associação errada | 10 | 3 | 6 | 180 | Teste de vínculo paciente |
-| Prontuário | Edição não salva | Dados perdidos | Erro de update | 8 | 4 | 4 | 128 | Teste de edição |
+| Prontuário | Edição não salva | Dados perdidos | Erro de update | 8 | 4 | 4 | 128 | Teste de ediçao |
 | Prontuário | Campo de texto corta conteúdo | Informação incompleta | Limite de campo | 7 | 4 | 5 | 140 | Teste de tamanho de texto |
 | Tratamento | Tratamento não vincula paciente | Controle perdido | FK incorreta | 8 | 4 | 5 | 160 | Teste de relacionamento |
 | Tratamento | Status incorreto | Acompanhamento errado | Regra falha | 7 | 5 | 5 | 175 | Teste de fluxo de status |
 | Tratamento | Datas trocadas | Cronograma errado | Conversão de data | 7 | 4 | 4 | 112 | Teste de datas |
-| Notificação | Lembrete não enviado | Paciente falta consulta | Falha de envio | 8 | 5 | 6 | 240 | Teste de envio de notificação |
+| Notificação | Lembrete não enviado | Paciente falta consulta | Falha de envio | 8 | 5 | 6 | 240 | Teste de envio de notificaçao |
 | Notificação | Lembrete duplicado | Incômodo ao usuário | Evento duplicado | 5 | 4 | 5 | 100 | Teste de eventos |
 | Notificação | Horário errado | Informação incorreta | Fuso horário | 7 | 4 | 6 | 168 | Teste de timezone |
 | Medicamentos | Dose errada exibida | Uso incorreto | Cadastro incorreto | 10 | 3 | 6 | 180 | Teste de dose |
-| Medicamentos | Frequência errada | Tratamento prejudicado | Regra incorreta | 9 | 3 | 6 | 162 | Teste de frequência |
-| Medicamentos | Lembrete não repete | Falta de adesão | Scheduler falho | 8 | 4 | 6 | 192 | Teste de recorrência |
+| Medicamentos | Frequência errada | Tratamento prejudicado | Regra incorreta | 9 | 3 | 6 | 162 | Teste de frequencia |
+| Medicamentos | Lembrete não repete | Falta de adesão | Scheduler falho | 8 | 4 | 6 | 192 | Teste de recorrencia |
 | Relatórios | Dados incompletos | Decisão errada | Query errada | 7 | 4 | 5 | 140 | Teste de relatorios |
-| Relatórios | Valores duplicados | Métricas incorretas | Join incorreto | 7 | 4 | 5 | 140 | Teste de consistência |
+| Relatórios | Valores duplicados | Métricas incorretas | Join incorreto | 7 | 4 | 5 | 140 | Teste de consistencia |
 | Busca | Pesquisa não retorna paciente | Retrabalho | Índice com erro | 6 | 5 | 4 | 120 | Teste de busca |
 | Busca | Busca lenta | Baixa usabilidade | Consulta pesada | 5 | 6 | 6 | 180 | Teste de desempenho |
-| Segurança | Sessão expira cedo demais | Interrupção de uso | Timeout incorreto | 5 | 5 | 5 | 125 | Teste de sessão |
+| Segurança | Sessão expira cedo demais | Interrupção de uso | Timeout incorreto | 5 | 5 | 5 | 125 | Teste de sessao |
 | Segurança | Usuário acessa dados indevidos | Violação de LGPD | Permissão falha | 10 | 3 | 7 | 210 | Teste de autorizaçao |
 | Backup | Dados não restauram | Perda crítica | Backup inválido | 10 | 2 | 8 | 160 | Teste de restauracao |
 
