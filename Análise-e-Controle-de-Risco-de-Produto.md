@@ -9,3 +9,5 @@ Ocorrência: nota 5
 Detecção: nota 8  
 RPN = 7 x 5 x 8 = 280  
 Ação: Testar envio automático
+
+# Matriz FMEA
