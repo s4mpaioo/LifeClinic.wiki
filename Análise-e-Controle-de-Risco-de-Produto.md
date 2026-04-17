@@ -28,7 +28,7 @@
 | Medicamentos | Dose errada exibida | Uso incorreto | Cadastro incorreto | 10 | 3 | 6 | 180 | Teste de dose |
 | Medicamentos | Frequência errada | Tratamento prejudicado | Regra incorreta | 9 | 3 | 6 | 162 | Teste de frequência |
 | Medicamentos | Lembrete não repete | Falta de adesão | Scheduler falho | 8 | 4 | 6 | 192 | Teste de recorrência |
-| Relatórios | Dados incompletos | Decisão errada | Query errada | 7 | 4 | 5 | 140 | Teste de relatórios |
+| Relatórios | Dados incompletos | Decisão errada | Query errada | 7 | 4 | 5 | 140 | Teste de relatorios |
 | Relatórios | Valores duplicados | Métricas incorretas | Join incorreto | 7 | 4 | 5 | 140 | Teste de consistência |
 | Busca | Pesquisa não retorna paciente | Retrabalho | Índice com erro | 6 | 5 | 4 | 120 | Teste de busca |
 | Busca | Busca lenta | Baixa usabilidade | Consulta pesada | 5 | 6 | 6 | 180 | Teste de desempenho |
