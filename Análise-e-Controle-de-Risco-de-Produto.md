@@ -39,4 +39,4 @@
 ---
 
 ## Matriz FMEA
-<img width="2000" height="1414" alt="matrizfmea" src="https://github.com/user-attachments/assets/7883dd37-a548-4800-9a7d-463c14d8419b" />
+<img width="500" height="500" alt="matrizfmea" src="https://github.com/user-attachments/assets/7883dd37-a548-4800-9a7d-463c14d8419b" />
