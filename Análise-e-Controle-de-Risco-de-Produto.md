@@ -39,25 +39,4 @@
 ---
 
 ## Matriz FMEA
-
-### Riscos Altos
-- Consulta em horário ocupado (225)
-- Lembrete não enviado (240)
-- Usuário acessa dados indevidos (210)
-- Lembrete não repete (192)
-- Histórico não carrega (180)
-- Dados errados exibidos no prontuário (180)
-- Busca lenta (180)
-
-### Riscos Médios
-- Horário errado em notificação (168)
-- Tratamento não vincula paciente (160)
-- Backup não restaura (160)
-- Frequência errada de medicamento (162)
-- Status incorreto de tratamento (175)
-
-### Riscos Baixos
-- Data passada aceita (90)
-- Lembrete duplicado (100)
-- Login bloqueado (96)
-- Cancelamento falho (112)
+<img width="2000" height="1414" alt="matrizfmea" src="https://github.com/user-attachments/assets/7883dd37-a548-4800-9a7d-463c14d8419b" />
