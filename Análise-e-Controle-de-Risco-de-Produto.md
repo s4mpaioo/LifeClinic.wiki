@@ -1,8 +1,7 @@
 ## Introdução
 
-A análise FMEA (Failure Mode and Effects Analysis) foi aplicada ao **LifeClinic**, com foco em possíveis falhas de produto relacionadas às funcionalidades do software. Foram desconsiderados aspectos de processo, gestão e operação.
-
-O objetivo é identificar modos de falha, seus efeitos no sistema, possíveis causas, criticidade e ações de controle baseadas em testes.
+A análise FMEA foi aplicada ao **LifeClinic**, com foco em possíveis falhas de produto relacionadas às funcionalidades do software.
+O objetivo é identificar modos de falha, seus efeitos, possíveis causas, criticidade e ações de controle baseadas em testes.
  
 # Tabela FMEA – LifeClinic
 
