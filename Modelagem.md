@@ -2,6 +2,6 @@ Esta página reúne os casos de teste do sistema LifeClinic, organizados por té
 
 ## Técnicas utilizadas
 
-- Partição de Equivalência  
+- Partição de Equivalência: https://github.com/s4mpaioo/LifeClinic/wiki/Parti%C3%A7%C3%A3o-de-Equival%C3%AAncia  
 - Análise de Valor de Borda  
 - Tabela de Decisão  
