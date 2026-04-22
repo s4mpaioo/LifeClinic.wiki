@@ -51,7 +51,7 @@
 
 | ID | Tipo | Funcionalidade | Condição | Resultado Esperado |
 |---|---|---|---|---|
-| TD09 | Aceite | Notificação | Consulta + horário ok | Enviar |
+| TD09 | Aceite | Notificação | Consulta + horário ok | Enviaar |
 | TD10 | Falha | Notificação | Sem consulta | Não enviar |
 | TD11 | Falha | Notificação | Horário inválido | Corrigir |
 | TD12 | Falha | Notificação | Sem consulta + inválido | Não enviar |
