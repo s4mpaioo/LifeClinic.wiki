@@ -1,4 +1,4 @@
-## Welcome to the LifeClinic wiki!
+## Bem-vindo ao LifeClinic wiki!
 
 O LifeClinic é um sistema de gestão para clínicas de saúde que auxilia na organização do atendimento médico, permitindo o cadastro de pacientes, agendamento de consultas, registro de prontuários clínicos e acompanhamento de tratamentos médicos.
 
