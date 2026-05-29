@@ -1,5 +1,3 @@
-# História de Usuários # 
-
 # HdU1 - Médico # 
 
 Um médico de uma clínica local precisa das informações do paciente antes de iniciar a consulta para organizar seus horários e realizar um atendimento personalizado.
