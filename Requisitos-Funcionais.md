@@ -1,74 +1,80 @@
+# Requisitos Funcionais
+
+Requisitos ordenados por prioridade: **Alta**, **Média** e **Baixa**.
+
+---
+
 ## RF1 – Cadastro de Paciente
+**Classificação: Funcional**
 
-Classificação: Funcional
+**Prioridade:** Alta
 
-Referência: Regra de Negócio 1, Regra de Negócio 2, História de Usuário 2.
+**Referências:** Rdn1, Rdn2, HdU2
 
-Descrição:
-O sistema deve permitir o cadastro de pacientes contendo informações como nome, CPF, telefone, endereço e data de nascimento.
+**Descrição:**
+O sistema deve permitir o cadastro de pacientes com informações como nome, CPF, telefone, endereço e data de nascimento.
 
-Critério de Aceitação:
+**Critério de Aceitação:**
+```gherkin
 Dado que a recepcionista esteja na tela de cadastro de paciente.
-Quando preencher os dados obrigatórios.
-Então o sistema deve registrar o paciente com sucesso.
+Quando preencher todos os campos obrigatórios.
+Então o sistema deve registrar o paciente com sucesso e exibir uma mensagem de confirmação.
+```
+---
 
-## RF2 – Agendamento de Consulta
+## RF2 – Cadastro de Médico
 
-Classificação: Funcional
+**Classificação:** Funcional
 
-Referências: Regra de Negócio 3, Regra de Negócio 4, Regra de Negócio 9, História de Usuário 2.
+**Prioridade:** Alta
 
-Descrição:
+**Referências:** Rdn3, HdU2
 
-O sistema deve permitir o agendamento de consultas entre pacientes e médicos.
+**Descrição:**
+O sistema deve permitir o cadastro de médicos contendo informações como nome, CRM, especialidade e horários disponíveis para atendimento.
 
-Critério de Aceitação:
-Dado que exista um paciente cadastrado.
-E um médico disponível.
-Quando a recepcionista selecionar data e horário disponíveis.
-Então o sistema deve registrar a consulta na agenda.
+**Critério de Aceitação:**
+```gherkin
+Dado que o administrador esteja na tela de cadastro de médico
+Quando preencher os dados obrigatórios incluindo especialidade e horários disponíveis
+Então o sistema deve registrar o médico e tornar sua agenda disponível para agendamentos
+```
 
-## RF3 – Registro de Prontuário
+---
 
-Classificação: Funcional.
+## RF3 – Agendamento de Consulta
 
-Referências: Regra de Negócio 6, Regra de Negócio 7, Historia de Usuário 1.
+**Classificação:** Funcional
 
-Descrição:
+**Prioridade:** Alta
 
-O sistema deve permitir que médicos registrem informações no prontuário do paciente.
+**Referências:** Rdn2, Rdn3, Rdn4, Rdn9, HdU2, HdU3
 
-Critério de Aceitação:
-Dado que o médico esteja autenticado no sistema.
-Quando acessar o prontuário de um paciente.
-Então o sistema deve permitir registrar informações da consulta.
+**Descrição:**
+O sistema deve permitir o agendamento de consultas entre pacientes cadastrados e médicos com horário disponível, impedindo conflitos na agenda.
 
-## RF4 – Cadastro de Medicamentos.
+**Critério de Aceitação:**
+Dado que exista um paciente cadastrado e um médico com horário disponível
+Quando a recepcionista selecionar data e horário disponíveis e confirmar o agendamento
+Então o sistema deve registrar a consulta na agenda e bloquear o horário para novos agendamentos
 
-Classificação: Funcional
+---
 
-Referências: Regra de Negócio 2, Historia de Usuário 3.
+## RF4 – Cancelamento e Remarcação de Consulta
 
-Descrição:
+**Classificação:** Funcional
 
-O sistema deve permitir que pacientes registrem medicamentos indicando horários e frequência semanal.
+**Prioridade:** Alta
 
-Critério de Aceitação:
-Dado que o paciente esteja autenticado no sistema.
-Quando cadastrar um medicamento com horários definidos.
-Então o sistema deve registrar o medicamento no perfil do paciente.
+**Referências:** Rdn5, HdU2, HdU3
 
-## RF5 – Lembrete de Medicamentos.
+**Descrição:**
+O sistema deve permitir o cancelamento e a remarcação de consultas agendadas, mantendo o registro no histórico independentemente do desfecho.
 
-Classificação: Funcional
+**Critério de Aceitação:**
+```gherkin
+Dado que exista uma consulta agendada
+Quando a recepcionista ou o paciente solicitar o cancelamento
+Então o sistema deve marcar a consulta como cancelada, liberar o horário na agenda e manter o registro no histórico
+```
 
-Referências: Regra de Negócio 8, Historia de Usuário 3.
-
-Descrição:
-
-O sistema deve enviar notificações para lembrar os pacientes de tomar seus medicamentos.
-
-Critério de Aceitação.
-Dado que o paciente tenha medicamentos cadastrados.
-Quando chegar o horário definido.
-Então o sistema deve enviar uma notificação de lembrete.
