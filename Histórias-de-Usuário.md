@@ -1,17 +1,41 @@
-# HdU1 - Médico # 
+# Histórias de Usuário
 
-Um médico de uma clínica local precisa das informações do paciente antes de iniciar a consulta para organizar seus horários e realizar um atendimento personalizado.
+---
 
-Critérios de aceite: O médico precisa ter sua agenda organizada com as informações do paciente durante o dia sem que os horários entrem em conflito
+## HdU1 – Médico
 
-# HdU2 – Recepcionista # 
+Como médico, quero visualizar as informações do paciente antes de iniciar a consulta, para que eu possa realizar um atendimento personalizado com a agenda organizada e sem conflitos de horário.
 
-Uma recepcionista de uma clínica médica precisa registrar e organizar os agendamentos dos pacientes antes das consultas para manter a agenda dos médicos organizada e garantir que os atendimentos ocorram no horário correto.
+**Critérios de aceite:**
+- O médico consegue acessar os dados cadastrais e o histórico do paciente antes da consulta.
+- A agenda do médico exibe os atendimentos do dia sem sobreposição de horários.
 
-Critérios de aceite: A recepcionista deve conseguir cadastrar pacientes e marcar consultas no sistema, garantindo que os horários dos médicos não entrem em conflito e que todas as informações dos pacientes estejam registradas corretamente.
+---
 
-# Hdu3 - Paciente # 
+## HdU2 – Recepcionista
 
-Um paciente de uma clínica médica precisa agendar sua consulta com antecedência para garantir atendimento no horário disponível e receber o cuidado médico necessário.
+Como recepcionista, quero cadastrar pacientes e agendar consultas no sistema, para que a agenda dos médicos seja mantida organizada e os atendimentos ocorram no horário correto.
 
-Critérios de aceite: O paciente deve conseguir agendar uma consulta escolhendo data e horário disponíveis, e o sistema deve confirmar o agendamento sem gerar conflito com outros horários já marcados.
+**Critérios de aceite:**
+- A recepcionista consegue cadastrar um novo paciente com todos os dados obrigatórios.
+- A recepcionista consegue marcar consultas, e o sistema impede o agendamento em horários já ocupados.
+
+---
+
+## HdU3 – Paciente (Agendamento)
+
+Como paciente, quero agendar minha consulta com antecedência escolhendo data e horário disponíveis, para que eu receba atendimento no horário desejado.
+
+**Critérios de aceite:**
+- O paciente consegue visualizar os horários disponíveis e selecionar um para agendamento.
+- O sistema confirma o agendamento sem gerar conflito com outros horários já marcados.
+
+---
+
+## HdU4 – Paciente (Medicamentos)
+
+Como paciente, quero registrar os medicamentos que preciso tomar e receber notificações nos horários definidos, para que eu não esqueça de seguir corretamente o tratamento prescrito.
+
+**Critérios de aceite:**
+- O paciente consegue cadastrar um medicamento informando nome, horários e frequência semanal.
+- O sistema envia uma notificação ao paciente em cada horário cadastrado para o medicamento.
