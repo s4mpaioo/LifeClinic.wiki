@@ -19,7 +19,7 @@ Toda consulta realizada deve possuir um registro de atendimento.
 **Rdn7 – Acesso ao registro**  
 Somente médicos autorizados podem visualizar ou editar informações do registro de atendimento.
 
-** Rdn8 – Lembretes de consultas** 
+**Rdn8 – Lembretes de consultas** 
 O sistema deve enviar mensagens aos pacientes lembrando sobre consultas agendadas.
 
 **Rdn9 – Confirmação de consulta**  
