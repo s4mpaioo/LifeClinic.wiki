@@ -598,7 +598,7 @@ POST /api/medicamentos
 - Ferramenta: Postman
 - Ambiente: Local (localhost)
 - Base URL: http://localhost:3000
-- Data de execução: 01/06/2026
+- Data de execução: 31/05/2026
 
 **Casos de Teste e Evidências**
 
@@ -734,7 +734,7 @@ Informe seu nome completo.
 
 | Campo | Valor |
 |-------|-------|
-| Nome | - |
+| Nome | João Silva |
 | CPF | 111.111.111-11 |
 | Data de Nascimento | 2000-05-10 |
 | Telefone | 11999999999 |
@@ -924,7 +924,7 @@ http://localhost:3000/cadastro.html
 - Navegador: Google Chrome
 - Ambiente: Local (localhost)
 - Base URL: http://localhost:3000/
-- Data de execução: 01/06/2026
+- Data de execução: 31/05/2026
 
 **Casos de Teste e Evidências**
 
@@ -969,11 +969,11 @@ Status: Aprovado
 
 **Os arquivos abaixo foram gerados automaticamente pelo Robot Framework após a execução da suíte de testes:**
 
-| Arquivo | Descrição | 
-|----------|----------| 
-| report.html | Resumo executivo da execução dos testes | 
-| log.html | Log detalhado da execução dos testes |
-| output.xml | Resultado bruto da execução dos testes |
+| Arquivo | Descrição | Link |
+|----------|----------|--------|
+| report.html | Resumo executivo da execução dos testes | testes\report.html |
+| log.html | Log detalhado da execução dos testes | testes\log.html |
+| output.xml | Resultado bruto da execução dos testes | testes\output.xml |
 
 ## Resumo dos resultados
 
@@ -994,7 +994,7 @@ Status: Aprovado
 http://localhost:3000/index.html
 ```
 
-**Tabela de Decisão - Formulário de Cadastro**
+**Tabela de Decisão - Formulário de Login**
 
 | Regra | E-mail | Senha | Resultado Esperado |
 |---------|-----------|---------|---------|
@@ -1009,8 +1009,8 @@ http://localhost:3000/index.html
 
 | Campo | Valor |
 |-------|-------|
-| E-mail | pedro@gmail.com |
-| Senha | (senha cadastrada) |
+| E-mail | teste.login@email.com |
+| Senha | senha123 |
 
 **Resultado esperado**
 
@@ -1079,8 +1079,8 @@ CT01 - Deve realizar login com credenciais válidas
     Open Browser    ${URL}    ${BROWSER}
     Maximize Browser Window
     Sleep    2s
-    Input Text        ${INPUT_EMAIL}    pedro@gmail.com
-    Input Password    ${INPUT_SENHA}    Pedro@123
+    Input Text        ${INPUT_EMAIL}    teste.login@email.com
+    Input Password    ${INPUT_SENHA}    senha123
     Sleep    1s
     Click Button    ${BOTAO_ENTRAR}
     Sleep    2s
@@ -1131,7 +1131,7 @@ CT04 - Deve exibir erro para senha incorreta
 robot login.robot
 ```
 
-## Relatório de Execução de Testes - Interface de Cadastro
+## Relatório de Execução de Testes - Interface de Login
 
 **Tela testada**
 ```
@@ -1145,7 +1145,7 @@ http://localhost:3000/index.html
 - Navegador: Google Chrome
 - Ambiente: Local (localhost)
 - Base URL: http://localhost:3000/
-- Data de execução: 01/06/2026
+- Data de execução: 31/05/2026
 
 **Casos de Teste e Evidências**
 
@@ -1185,11 +1185,11 @@ Status: Aprovado
 
 **Os arquivos abaixo foram gerados automaticamente pelo Robot Framework após a execução da suíte de testes:**
 
-| Arquivo | Descrição | 
-|----------|----------| 
-| report.html | Resumo executivo da execução dos testes | 
-| log.html | Log detalhado da execução dos testes |
-| output.xml | Resultado bruto da execução dos testes |
+| Arquivo | Descrição | Link |
+|----------|----------|----------|
+| report.html | Resumo executivo da execução dos testes | testes\report.html |
+| log.html | Log detalhado da execução dos testes | testes\log.html |
+| output.xml | Resultado bruto da execução dos testes | testes\output.xml |
 
 ## Resumo dos resultados
 
