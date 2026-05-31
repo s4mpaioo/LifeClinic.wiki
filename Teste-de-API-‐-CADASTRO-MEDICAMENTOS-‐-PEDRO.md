@@ -843,8 +843,8 @@ CT02 - Deve validar nome obrigatório
     Sleep    1s
     Click Button    ${BOTAO_CADASTRAR}
     Sleep    2s
-    Wait Until Element Is Visible    ${MENSAGEM_ERRO}    timeout=5s
-    Element Text Should Be    ${MENSAGEM_ERRO}    Informe seu nome completo.
+    ${valid}=    Execute Javascript    return document.getElementById('nome').validity.valueMissing
+    Should Be True    ${valid}
     Close Browser
 
 CT03 - Deve validar CPF inválido
