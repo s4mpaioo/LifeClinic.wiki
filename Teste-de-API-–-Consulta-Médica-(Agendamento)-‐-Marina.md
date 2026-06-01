@@ -256,3 +256,90 @@ pm.test("Retorna objeto consulta", function () {
 ```
 ---
 
+## Relatório de Execução de Testes — API de consultas
+**Endpoint testado**
+```
+POST /api/auth/cadastro
+```
+
+**Ambiente de testes**
+- Ferramenta: Postman
+- Ambiente: Local (localhost)
+- Base URL: http://localhost:3000
+- Data de execução: 31/05/2026
+
+**Casos de Teste e Evidências**
+
+**C1 - Médico não encontrado**
+
+**Resultado esperado:** 400 - Médico não encontrado
+
+**Resultado obtido:** 400 - CPF Médico não encontrado
+
+**Status:** Aprovado
+
+**Evidência (Response Body - Postman)**
+```json
+{ "error": "Médico não encontrado." }
+```
+
+**C2 - Horário já ocupado**
+
+**Resultado esperado:** 409 - Horário já ocupado
+
+**Resultado obtido:** 409 - Horário já ocupado
+
+**Status:** Aprovado
+
+**Evidência (Response Body - Postman)**
+```json
+{ "error": "Horário já ocupado." }
+```
+
+**C3 - Dados obrigatórios**
+
+**Resultado esperado:** 400 - Dados obrigatórios
+
+**Resultado obtido:** 400 - Dados obrigatórios
+**Status:** Aprovado
+
+**Evidência (Response Body - Postman)**
+```json
+{ "error": "Médico, data e horário são obrigatórios." }
+```
+
+**C4 - Consulta agendada**
+
+**Resultado esperado:** 201 - Consulta agendada com sucesso
+
+**Resultado obtido:** 201 - Consulta agendada com sucesso
+
+**Status:** Aprovado
+
+**Evidência (Response Body - Postman)**
+```json
+{
+  "message": "Consulta agendada com sucesso!",
+  "consulta": {
+    "id": "a1b2c3d4",
+    "medicoId": "435f261d-373b-4ce9-b068-3b6c721c63d6",
+    "data": "2026-06-11",
+    "horario": "10:00",
+    "motivo": "Consulta de rotina",
+    "status": "agendada"
+  }
+}
+```
+--- 
+
+## Resumo dos resultados
+
+| Total de testes | Aprovados | Reprovados |
+|---------|-----------|---------|
+| 4 | 4 | 0 | 
+
+---
+
+## Conclusão
+
+Os testes executados demonstram que o endpoint de consultas está funcionando corretamente, validando entradas inválidas, bloqueando conflitos entre os horário e realizando agendamentos conforme esperado.
