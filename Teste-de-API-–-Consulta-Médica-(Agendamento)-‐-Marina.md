@@ -143,3 +143,115 @@ Content-Type application/json
   "error": "Horário já ocupado."
 }
 ```
+
+## Implementação no Postman
+```
+POST http://localhost:3000/api/consultas
+```
+| Key | Value |
+|---------|-----------|
+| Authorization | Bearer {token} |
+
+**Autenticação**
+Necessário token obtido via login 
+
+**Caso de Teste 01 - Médico não encontrado**
+
+**Body (Request)**
+```json
+{
+  "medicoId": "byw5372whw12whyw3",
+  "data": "2026-06-10",
+  "horario": "09:00",
+  "motivo": "Dor de cabeça"
+}
+```
+**Testes (Postman)**
+```JavaScript
+pm.test("Status code deve ser 404", function () {
+    pm.response.to.have.status(404);
+});
+
+pm.test("Mensagem de médico não encontrado", function () {
+    var json = pm.response.json();
+    pm.expect(json.error).to.eql("Médico não encontrado.");
+});
+```
+---
+
+**Caso de Teste 02 - Horário indisponível**
+
+**Body (Request)**
+```json
+{
+  "medicoId": "435f261d-373b-4ce9-b068-3b6c721c63d6",
+  "data": "2026-06-10",
+  "horario": "09:00",
+  "motivo": "Consulta repetida para teste"
+}
+```
+**Testes (Postman)**
+```
+pm.test("Status code deve ser 409", function () {
+    pm.response.to.have.status(409);
+});
+
+pm.test("Mensagem de horário ocupado", function () {
+    var json = pm.response.json();
+    pm.expect(json.error).to.eql("Horário já ocupado para este médico.");
+});
+```
+---
+
+**Caso de Teste 03 - Dados obrigatórios**
+
+**Body (Request)**
+```json
+{
+  "medicoId": "",
+  "data": "",
+  "horario": "",
+  "motivo": ""
+}
+```
+**Testes (Postman)**
+```
+pm.test("Status code deve ser 400", function () {
+    pm.response.to.have.status(400);
+});
+
+pm.test("Mensagem de campos obrigatórios", function () {
+    var json = pm.response.json();
+    pm.expect(json.error).to.eql("Médico, data e horário são obrigatórios.");
+});
+```
+---
+
+**Caso de Teste 04 - Consulta agendada**
+
+**Body (Request)**
+```json
+{
+  "medicoId": "435f261d-373b-4ce9-b068-3b6c721c63d6",
+  "data": "2026-06-11",
+  "horario": "10:00",
+  "motivo": "Consulta de rotina"
+}
+```
+**Testes (Postman)**
+```pm.test("Status code deve ser 201", function () {
+    pm.response.to.have.status(201);
+});
+
+pm.test("Mensagem de sucesso", function () {
+    var json = pm.response.json();
+    pm.expect(json.message).to.eql("Consulta agendada com sucesso!");
+});
+
+pm.test("Retorna objeto consulta", function () {
+    var json = pm.response.json();
+    pm.expect(json.consulta).to.be.an("object");
+});
+```
+---
+
