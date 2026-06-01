@@ -1187,9 +1187,9 @@ Status: Aprovado
 
 | Arquivo | Descrição | Link |
 |----------|----------|----------|
-| report.html | Resumo executivo da execução dos testes | testes\report.html |
-| log.html | Log detalhado da execução dos testes | testes\log.html |
-| output.xml | Resultado bruto da execução dos testes | testes\output.xml |
+| report.html | Resumo executivo da execução dos testes | [Abrir report.html](https://github.com/s4mpaioo/LifeClinic/blob/main/report.html) |
+| log.html | Log detalhado da execução dos testes | [Abrir log.html](https://github.com/s4mpaioo/LifeClinic/blob/main/log.html) |
+| output.xml | Resultado bruto da execução dos testes | [Abrir output.xml](https://github.com/s4mpaioo/LifeClinic/blob/main/output.xml) |
 
 ## Resumo dos resultados
 
