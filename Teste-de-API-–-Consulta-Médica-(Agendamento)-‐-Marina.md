@@ -191,14 +191,14 @@ pm.test("Mensagem de médico não encontrado", function () {
 }
 ```
 **Testes (Postman)**
-```
+```JavaScript
 pm.test("Status code deve ser 409", function () {
     pm.response.to.have.status(409);
 });
 
 pm.test("Mensagem de horário ocupado", function () {
     var json = pm.response.json();
-    pm.expect(json.error).to.eql("Horário já ocupado para este médico.");
+    pm.expect(json.error).to.eql("Horário já ocupado.");
 });
 ```
 ---
@@ -215,7 +215,7 @@ pm.test("Mensagem de horário ocupado", function () {
 }
 ```
 **Testes (Postman)**
-```
+```JavaScript
 pm.test("Status code deve ser 400", function () {
     pm.response.to.have.status(400);
 });
@@ -239,7 +239,8 @@ pm.test("Mensagem de campos obrigatórios", function () {
 }
 ```
 **Testes (Postman)**
-```pm.test("Status code deve ser 201", function () {
+```JavaScript
+pm.test("Status code deve ser 201", function () {
     pm.response.to.have.status(201);
 });
 
