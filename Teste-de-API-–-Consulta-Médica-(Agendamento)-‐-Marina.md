@@ -82,3 +82,64 @@ P4 | Consulta agendada | Médico existente + horário livre + dados completos | 
 <img width="590" height="614" alt="Captura de tela 2026-06-01 111006" src="https://github.com/user-attachments/assets/2cf9a4a5-47fe-487d-8796-f477fe98534a" />
 
 ---
+
+## Documentação Endpoint
+Endpoint
+```
+POST /api/consultas 
+```
+**Descrição**
+
+Responsável pelo agendamento de consultas médicas no sistema
+
+**Requisição**
+
+**Headers**
+
+```
+Content-Type application/json
+```
+**Body**
+```json
+{
+ "medicoId": "string",
+ "data": "YYYY-MM-DD",
+ "horario": "HH:MM",
+ "motivo": "string"
+}
+```
+**Respostas**
+
+**201 — Consulta agendada com sucesso**
+```json
+{
+  "message": "Consulta agendada com sucesso!",
+  "consulta": {
+    "id": "a1b2c3d4",
+    "medicoId": "435f261d-373b-4ce9-b068-3b6c721c63d6",
+    "data": "2026-06-11",
+    "horario": "10:00",
+    "motivo": "Consulta de rotina",
+    "status": "agendada",
+    "criadoEm": "2026-06-01T12:00:00Z"
+  }
+}
+```
+**400 - Campos obrigatórios**
+```json
+{
+  "error": "Médico, data e horário são obrigatórios."
+}
+```
+**404 — Médico não encontrado**
+```json
+{
+  "error": "Médico não encontrado."
+}
+```
+**409 — Horário já ocupado**
+```json
+{
+  "error": "Horário já ocupado."
+}
+```
