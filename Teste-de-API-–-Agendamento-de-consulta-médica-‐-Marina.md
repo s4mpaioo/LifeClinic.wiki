@@ -458,3 +458,79 @@ Content-Type: application/json
 
 ---
 
+## Implementação no Postman
+```
+GET http://localhost:3000/api/medicos
+```
+| Key | Value |
+|---------|-----------|
+| Authorization | Bearer {token} |
+
+**Autenticação**
+Necessário token obtido via login 
+
+**Caso de Teste 01 - Token não fornecido**
+
+**Headers**
+
+```json
+{}
+```
+
+**Testes (Postman)**
+```javascript
+pm.test("Status code deve ser 401", function () {
+    pm.response.to.have.status(401);
+});
+
+pm.test("Mensagem de token não fornecido", function () {
+    var json = pm.response.json();
+    pm.expect(json.error).to.eql("Token não fornecido.");
+});
+```
+---
+
+**Caso de Teste 02 - Token inválido**
+
+**Headers**
+
+```json
+{
+  "Authorization": "Bearer .vDQ63"
+}
+```
+**Testes (Postman)**
+```javascript
+pm.test("Status code deve ser 401", function () {
+    pm.response.to.have.status(401);
+});
+
+pm.test("Mensagem de token inválido", function () {
+    var json = pm.response.json();
+    pm.expect(json.error).to.eql("Token expirado ou inválido.");
+});
+```
+---
+
+**Caso de Teste 04 - Token válido**
+
+**Headers**
+
+```json
+{
+  "Authorization": "Bearer {token_valido}"
+}
+```
+**Testes (Postman)**
+```javascript
+pm.test("Status code deve ser 200", function () {
+    pm.response.to.have.status(200);
+});
+
+pm.test("Retorna lista de médicos", function () {
+    var json = pm.response.json();
+    pm.expect(json).to.be.an("array");
+});
+```
+---
+
