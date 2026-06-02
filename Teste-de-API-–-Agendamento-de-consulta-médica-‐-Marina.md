@@ -110,7 +110,7 @@ Content-Type application/json
 ```
 **Respostas**
 
-**201 — Consulta agendada com sucesso**
+**201 - Consulta agendada com sucesso**
 ```json
 {
   "message": "Consulta agendada com sucesso!",
@@ -131,13 +131,13 @@ Content-Type application/json
   "error": "Médico, data e horário são obrigatórios."
 }
 ```
-**404 — Médico não encontrado**
+**404 - Médico não encontrado**
 ```json
 {
   "error": "Médico não encontrado."
 }
 ```
-**409 — Horário já ocupado**
+**409 - Horário já ocupado**
 ```json
 {
   "error": "Horário já ocupado."
