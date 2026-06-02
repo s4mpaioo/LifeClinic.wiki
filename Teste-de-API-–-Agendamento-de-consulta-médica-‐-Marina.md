@@ -354,8 +354,8 @@ GET /api/medicos
 Índice | Partição | Descrição | Resultado Esperado
 -- | -- | -- | --
 P1 | Token não fornecido | Requisição sem token de autenticação | Erro: Token não fornecido
-P2 | Token inválido | Token expirado ou inválido | Erro: Token expirado ou inválido
-P3 | Token válido | Requisição autenticada | Lista de médicos retornada com sucesso
+P2 | Token invalido | Token expirado ou invalido | Erro: Token expirado ou inválido
+P3 | Token valido | Requisição autenticada | Lista de médicos retornada com sucesso
 
 ---
 
@@ -534,7 +534,7 @@ pm.test("Retorna lista de médicos", function () {
 ```
 ---
 
-## Relatório de Execução de Testes — API de consultas
+## Relatório de Execução de Testes — API de médicos
 **Endpoint testado**
 ```
 POST /api/medicos
