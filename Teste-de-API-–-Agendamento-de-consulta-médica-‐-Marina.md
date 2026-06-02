@@ -407,4 +407,54 @@ P3 | Token válido | Requisição autenticada | Lista de médicos retornada com 
 
 ---
 
+## Documentação Endpoint
+Endpoint
+```
+GET /api/medicos
+```
+**Descrição**
+
+Responsável por listar os médicos cadastrados no sistema.
+
+**Requisição**
+
+**Headers**
+
+```http
+Authorization: Bearer {token}
+Content-Type: application/json
+``` 
+**Respostas**
+
+**200 — Lista de médicos retornada com sucesso**
+```json
+[
+  {
+    "id": "435f261d-373b-4ce9-b068-3b6c721c63d6",
+    "nome": "Dr. Carlos Oliveira",
+    "especialidade": "Clínica Geral",
+    "crm": "CRM-SP 123456"
+  },
+  {
+    "id": "81a18e18-6746-49bd-b2f4-f69c2a73d737",
+    "nome": "Dra. Ana Paula Souza",
+    "especialidade": "Cardiologia",
+    "crm": "CRM-SP 654321"
+  }
+]
+```
+**401 - Token não fornecido**
+```json
+{
+  "error": "Token não fornecido."
+}
+```
+**401 — Token expirado ou inválido**
+```json
+{
+  "error": "Token expirado ou inválido."
+}
+```
+
+---
 
