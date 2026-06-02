@@ -351,3 +351,60 @@ Endpoint
 ```
 GET /api/medicos
 ```
+Índice | Partição | Descrição | Resultado Esperado
+-- | -- | -- | --
+P1 | Token não fornecido | Requisição sem token de autenticação | Erro: Token não fornecido
+P2 | Token inválido | Token expirado ou inválido | Erro: Token expirado ou inválido
+P3 | Token válido | Requisição autenticada | Lista de médicos retornada com sucesso
+
+---
+
+### Casos de teste
+
+**C1: Token não fornecido**  
+
+**Headers**  
+```json
+{}
+```
+**Resultado esperado**
+```
+401 - Token não fornecido
+```
+<img width="595" height="328" alt="Captura de tela 2026-06-01 234616" src="https://github.com/user-attachments/assets/0cf69dd6-4bb1-40eb-a96b-2d4a2f673606" />
+
+---
+
+**C2: Token expirado ou inválido**  
+
+**Headers**  
+```json
+{
+  "Authorization": "Bearer .vDQ63"
+}
+```
+**Resultado esperado**
+```
+401 - Token expirado ou inválido
+```
+<img width="601" height="320" alt="Captura de tela 2026-06-01 235337" src="https://github.com/user-attachments/assets/d7ba98be-c1c2-4b8d-85a9-ba89a79a8e21" />
+
+---
+
+**C3: Token válido**  
+
+**Headers**  
+```json
+{
+  "Authorization": "Bearer {token_valido}"
+}
+```
+**Resultado esperado**
+```
+200 - Lista de médicos retornada com sucesso
+```
+<img width="601" height="670" alt="Captura de tela 2026-06-01 235640" src="https://github.com/user-attachments/assets/2c8a8de9-959d-4a14-91d5-09ac05f90306" />
+
+---
+
+
