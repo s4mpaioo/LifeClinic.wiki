@@ -346,7 +346,7 @@ Os testes executados demonstram que o endpoint de consultas está funcionando co
 
 ---
 
-# Segundo teste de API
+# Segundo teste - API de Médicos
 Endpoint 
 ```
 GET /api/medicos
@@ -534,3 +534,117 @@ pm.test("Retorna lista de médicos", function () {
 ```
 ---
 
+## Relatório de Execução de Testes — API de consultas
+**Endpoint testado**
+```
+POST /api/medicos
+```
+
+**Ambiente de testes**
+- Ferramenta: Postman
+- Ambiente: Local (localhost)
+- Base URL: http://localhost:3000
+- Data de execução: 01/06/2026
+
+**Casos de Teste e Evidências**
+
+**C1 - Token não fornecido**
+
+**Resultado esperado:** 400 - Token não fornecido
+
+**Resultado obtido:** 400 - Token não fornecido
+
+**Status:** Aprovado
+
+**Evidência 
+```json
+{
+  "error": "Token não fornecido."
+}
+```
+
+**C2 - Token inválido**
+
+**Resultado esperado:** 409 - Token expirado ou inválido
+
+**Resultado obtido:** 409 - Token expirado ou inválido
+
+**Status:** Aprovado
+
+**Evidência 
+```json
+{
+  "error": "Token expirado ou inválido."
+}
+```
+
+**C3 - Token válido**
+
+**Resultado esperado:** 400 - Lista de médicos retornada com sucesso
+
+**Resultado obtido:** 400 - Lista de médicos retornada com sucesso
+
+**Status:** Aprovado
+
+**Evidência**
+```json
+{ "error": "Médico, data e horário são obrigatórios." }
+```
+
+**C4 - Consulta agendada**
+
+**Resultado esperado:** 201 - Consulta agendada com sucesso
+
+**Resultado obtido:** 201 - Consulta agendada com sucesso
+
+**Status:** Aprovado
+
+**Evidência**
+```json
+[
+    {
+        "id": "435f261d-373b-4ce9-b068-3b6c721c63d6",
+        "nome": "Dr. Carlos Oliveira",
+        "especialidade": "Clínica Geral",
+        "crm": "CRM-SP 123456",
+        "horarios": [
+            "08:00",
+            "09:00",
+            "10:00",
+            "11:00",
+            "13:00",
+            "14:00",
+            "15:00",
+            "16:00"
+        ]
+    },
+    {
+        "id": "81a18e18-6746-49bd-b2f4-f69c2a73d737",
+        "nome": "Dra. Ana Paula Souza",
+        "especialidade": "Cardiologia",
+        "crm": "CRM-SP 654321",
+        "horarios": [
+            "08:00",
+            "09:00",
+            "10:00",
+            "14:00",
+            "15:00",
+            "16:00",
+            "17:00"
+        ]
+    }
+]
+```
+--- 
+
+## Resumo dos resultados
+
+| Total de testes | Aprovados | Reprovados |
+|---------|---------|---------|
+| 3 | 3 | 0 |
+
+---
+
+## Conclusão
+
+Os testes executados demonstram que o endpoint GET /api/medicos está funcionando corretamente, permitindo acesso apenas para usuários autenticados e retornando a lista de médicos quando um token válido é fornecido.
