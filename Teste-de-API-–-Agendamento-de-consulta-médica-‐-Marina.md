@@ -426,7 +426,7 @@ Content-Type: application/json
 ``` 
 **Respostas**
 
-**200 — Lista de médicos retornada com sucesso**
+**200 - Lista de médicos retornada com sucesso**
 ```json
 [
   {
@@ -449,7 +449,7 @@ Content-Type: application/json
   "error": "Token não fornecido."
 }
 ```
-**401 — Token expirado ou inválido**
+**401 - Token expirado ou inválido**
 ```json
 {
   "error": "Token expirado ou inválido."
