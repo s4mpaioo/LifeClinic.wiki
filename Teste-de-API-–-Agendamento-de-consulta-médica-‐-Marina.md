@@ -343,3 +343,11 @@ POST /api/auth/cadastro
 ## Conclusão
 
 Os testes executados demonstram que o endpoint de consultas está funcionando corretamente, validando entradas inválidas, bloqueando conflitos entre os horários e realizando agendamentos conforme esperado.
+
+---
+
+# Segundo teste de API
+Endpoint 
+```
+GET /api/medicos
+```
