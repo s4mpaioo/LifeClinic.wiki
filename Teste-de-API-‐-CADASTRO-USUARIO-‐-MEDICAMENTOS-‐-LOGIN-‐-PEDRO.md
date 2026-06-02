@@ -88,7 +88,7 @@ Partições de Equivalência - CPF
 201 - Cadastro realizado com sucesso
 ```
 ---
-## Documentação Endpoint
+## Documentação da API - Cadastro de Paciente
 Endpoint
 ```
 POST /api/auth/cadastro
@@ -708,7 +708,7 @@ http://localhost:3000/cadastro.html
 **Resultado esperado**
 
 ```
-Cadastro realizado com sucesso - redirecionamento para dashboard.html
+Cadastro realizado com sucesso.
 ```
 
 **CT02 - Validação da Regra R2**
@@ -910,7 +910,7 @@ CT05 - Deve validar termos não aceitos
 robot cadastro.robot
 ```
 
-## Relatório de Execução de Testes - Interface de Cadastro
+## Resultados da Execução - Interface de Cadastro
 
 **Tela testada**
 ```
@@ -926,44 +926,15 @@ http://localhost:3000/cadastro.html
 - Base URL: http://localhost:3000/
 - Data de execução: 31/05/2026
 
-**Casos de Teste e Evidências**
+**Evidências dos Casos de Teste**
 
-**CT01 - Cadastro com dados válidos**
-
-Resultado esperado: Redirecionamento para dashboard.html
-
-Resultado obtido: Redirecionamento para dashboard.html
-
-Status: Aprovado
-
-**CT02 - Nome obrigatório**
-Resultado esperado: Informe seu nome completo.
-
-Resultado obtido: Informe seu nome completo.
-
-Status: Aprovado
-
-**CT03 - CPF inválido**
-
-Resultado esperado: CPF inválido. Verifique os números digitados.
-
-Resultado obtido: CPF inválido. Verifique os números digitados.
-
-Status: Aprovado
-
-**CT04 - Senha com menos de 8 caracteres**
-Resultado esperado: A senha deve ter no mínimo 8 caracteres.
-
-Resultado obtido: A senha deve ter no mínimo 8 caracteres.
-
-Status: Aprovado
-
-**CT05 - Termos não aceitos**
-Resultado esperado: Você precisa aceitar os Termos de Uso e a Política de Privacidade para continuar.
-
-Resultado obtido: Você precisa aceitar os Termos de Uso e a Política de Privacidade para continuar.
-
-Status: Aprovado
+| Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
+|------------|------------|-----------|------------|
+| CT01 - Cadastro com dados válidos | Cadastro realizado com sucesso | Cadastro realizado com sucesso | Aprovado |
+| CT02 - Nome obrigatório | Informe seu nome completo | Informe seu nome completo | Aprovado |
+| CT03 - CPF inválido | CPF inválido. Verifique os números digitados. | CPF inválido. Verifique os números digitados. | Aprovado |
+| CT04 - Senha com menos de 8 caracteres | A senha deve ter no mínimo 8 caracteres | A senha deve ter no mínimo 8 caracteres | Aprovado |
+| CT05 - Termos não aceitos | Você precisa aceitar os Termos de Uso e a Política de Privacidade para continuar. | Você precisa aceitar os Termos de Uso e a Política de Privacidade para continuar. | Aprovado |
 
 ## Arquivos de Evidência da Execução
 
@@ -1147,39 +1118,13 @@ http://localhost:3000/index.html
 - Base URL: http://localhost:3000/
 - Data de execução: 31/05/2026
 
-**Casos de Teste e Evidências**
-
-**CT01 - Login com credenciais válidas**
-
-Resultado esperado: Redirecionamento para dashboard.html
-
-Resultado obtido: Redirecionamento para dashboard.html
-
-Status: Aprovado
-
-**CT02 - E-mail vazio**
-
-Resultado esperado: Campo obrigatório — navegador bloqueia o envio
-
-Resultado obtido: Campo obrigatório — navegador bloqueia o envio
-
-Status: Aprovado
-
-**CT03 - E-mail não cadastrado**
-
-Resultado esperado: E-mail ou senha incorretos.
-
-Resultado obtido: E-mail ou senha incorretos.
-
-Status: Aprovado
-
-**CT04 - Senha incorreta**
-
-Resultado esperado: E-mail ou senha incorretos.
-
-Resultado obtido: E-mail ou senha incorretos.
-
-Status: Aprovado
+**Evidências dos Casos de Teste**
+| Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
+|------------|------------|-----------|------------|
+| CT01 - Login com credenciais válidas | Login realizado com sucesso | Login realizado com sucesso | Aprovado |
+| CT02 - E-mail vazio | Campo obrigatório — navegador bloqueia o envio | Campo obrigatório — navegador bloqueia o envio | Aprovado |
+| CT03 - E-mail não cadastrado | E-mail ou senha incorretos. | E-mail ou senha incorretos. | Aprovado |
+| CT04 - Senha incorreta | E-mail ou senha incorretos. | E-mail ou senha incorretos. | Aprovado |
 
 ## Arquivos de Evidência da Execução
 
