@@ -31,7 +31,7 @@ Partições de Equivalência - CPF
 ```
 **Resultado esperado**
 ```
-400 - CPF inválido
+400 - CPF inválido. Verifique os números digitados.
 ```
 ---
 
@@ -49,7 +49,7 @@ Partições de Equivalência - CPF
 ```
 **Resultado esperado**
 ```
-400 - CPF inválido
+400 - CPF inválido. Verifique os números digitados.
 ```
 ---
 
@@ -67,7 +67,7 @@ Partições de Equivalência - CPF
 ```
 **Resultado esperado**
 ```
-400 - CPF inválido
+400 - CPF inválido. Verifique os números digitados.
 ```
 ---
 
@@ -286,7 +286,7 @@ POST /api/auth/cadastro
 - Ferramenta: Postman
 - Ambiente: Local (localhost)
 - Base URL: http://localhost:3000
-- Data de execução: 30/05/2026
+- Data de execução: 31/05/2026
 
 **Casos de Teste e Evidências**
 
