@@ -1,4 +1,4 @@
-<html><head></head><body><h1>Roteiro de Apresentação — LifeClinic</h1>
+<html><head></head><body><h1>Apresentação — LifeClinic</h1>
 <hr>
 <h2>1. Objetivo Geral</h2>
 <p>O <strong>LifeClinic</strong> é um sistema de gestão para clínicas de saúde que auxilia na organização do atendimento médico, permitindo o cadastro de pacientes, agendamento de consultas, registro de prontuários clínicos e acompanhamento de tratamentos médicos.</p>
