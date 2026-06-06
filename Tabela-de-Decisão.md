@@ -1,70 +1,59 @@
+# Tabela de Decisão
+
 ## Regra: Login
 
-| Email válido | Senha válida | Resultado |
-|---|---|---|
-| Sim | Sim | Login permitido |
-| Sim | Não | Negado |
-| Não | Sim | Negado |
-| Não | Não | Negado |
+| Regra | Email válido | Senha válida | Resultado       |
+|-------|-------------|--------------|-----------------|
+| R1    | Sim         | Sim          | Permitir        |
+| R2    | Sim         | Não          | Negar           |
+| R3    | Não         | Sim          | Negar           |
+| R4    | Não         | Não          | Negar           |
 
 ### Casos derivados
 
-| ID | Tipo | Funcionalidade | Condição | Resultado Esperado |
-|---|---|---|---|---|
-| TD01 | Aceite | Login | Email e senha válidos | Entrar no sistema |
-| TD02 | Falha | Login | Email válido e senha inválida | Bloquear |
-| TD03 | Falha | Login | Email inválido e senha válida | Bloquear |
-| TD04 | Falha | Login | Ambos inválidos | Bloquear |
+| ID   | Tipo   | Condição                      | Resultado Esperado |
+|------|--------|-------------------------------|--------------------|
+| TD01 | Aceite | Email e senha válidos         | Entrar no sistema  |
+| TD02 | Falha  | Email válido e senha inválida | Bloquear           |
+| TD03 | Falha  | Email inválido e senha válida | Bloquear           |
+| TD04 | Falha  | Ambos inválidos               | Bloquear           |
 
 ---
 
 ## Regra: Agendamento
 
-| Horário livre | Data futura | Resultado |
-|---|---|---|
-| Sim | Sim | Agendar |
-| Não | Sim | Negar |
-| Sim | Não | Negar |
-| Não | Não | Negar |
+| Regra | Horário livre | Data futura | Resultado |
+|-------|--------------|-------------|-----------|
+| R1    | Sim          | Sim         | Permitir  |
+| R2    | Sim          | Não         | Negar     |
+| R3    | Não          | Sim         | Negar     |
+| R4    | Não          | Não         | Negar     |
 
 ### Casos derivados
 
-| ID | Tipo | Funcionalidade | Condição | Resultado Esperado |
-|---|---|---|---|---|
-| TD05 | Aceite | Agendamento | Livre + futura | Consulta criada |
-| TD06 | Falha | Agendamento | Ocupado + futura | Rejeitar |
-| TD07 | Falha | Agendamento | Livre + passada | Rejeitar |
-| TD08 | Falha | Agendamento | Ocupado + passada | Rejeitar |
+| ID   | Tipo   | Condição           | Resultado Esperado |
+|------|--------|--------------------|--------------------|
+| TD05 | Aceite | Livre + futura     | Consulta criada    |
+| TD06 | Falha  | Ocupado + futura   | Rejeitar           |
+| TD07 | Falha  | Livre + passada    | Rejeitar           |
+| TD08 | Falha  | Ocupado + passada  | Rejeitar           |
 
 ---
 
 ## Regra: Notificação
 
-| Consulta cadastrada | Horário válido | Resultado |
-|---|---|---|
-| Sim | Sim | Notificar |
-| Não | Sim | Não enviar |
-| Sim | Não | Corrigir horário |
-| Não | Não | Não enviar |
+| Regra | Consulta cadastrada | Horário válido | Resultado        |
+|-------|--------------------:|----------------|------------------|
+| R1    | Sim                 | Sim            | Notificar        |
+| R2    | Sim                 | Não            | Corrigir horário |
+| R3    | Não                 | Sim            | Não enviar       |
+| R4    | Não                 | Não            | Não enviar       |
 
 ### Casos derivados
 
-| ID | Tipo | Funcionalidade | Condição | Resultado Esperado |
-|---|---|---|---|---|
-| TD09 | Aceite | Notificação | Consulta + horário ok | Enviaar |
-| TD10 | Falha | Notificação | Sem consulta | Não enviar |
-| TD11 | Falha | Notificação | Horário inválido | Corrigir |
-| TD12 | Falha | Notificação | Sem consulta + inválido | Não enviar |
-
----
-
-# Resumo
-
-| Técnica | Quantidade |
-|---|---:|
-| Partição de Equivalência | 12 |
-| Valor de Borda | 12 |
-| Tabela de Decisão | 12 |
-| *Total* | *36* |
-
----
+| ID   | Tipo   | Condição                | Resultado Esperado  |
+|------|--------|-------------------------|---------------------|
+| TD09 | Aceite | Consulta + horário ok   | Enviar              |
+| TD10 | Falha  | Horário inválido        | Corrigir            |
+| TD11 | Falha  | Sem consulta            | Não enviar          |
+| TD12 | Falha  | Sem consulta + inválido | Não enviar          |
