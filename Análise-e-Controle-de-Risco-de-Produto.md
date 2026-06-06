@@ -47,18 +47,23 @@ Escala utilizada:
 
 # Matriz FMEA (Severidade × Ocorrência)
 
-## Riscos Altos (RPN >= 180)
+A matriz posiciona cada modo de falha conforme sua **Severidade (S)** no eixo vertical e sua **Ocorrência (O)** no eixo horizontal.
 
-| ID | Falha | RPN |
-|---|---|---:|
-| F8 | Consulta em horário ocupado | 225 |
-| F21 | Lembrete não enviado | 240 |
-| F24 | Lembrete não repete | 192 |
-| F29 | Usuário acessa dados indevidos | 210 |
-| F13 | Histórico não carrega | 180 |
-| F14 | Dados de outro paciente exibidos | 180 |
-| F25 | Dose errada | 180 |
-| F28 | Busca lenta | 180 |
+| S \ O | O = 2 | O = 3 | O = 4 | O = 5 | O = 6 |
+|-------|-------|-------|-------|-------|-------|
+| **S = 10** | F30 | F2 · F14 · F25 · F29 | - | - | - |
+| **S = 9** | - | F26 | F13 · F9 | F8 | - |
+| **S = 8** | - | F3 | F4 · F15 · F16 · F17 | F21 | F24 |
+| **S = 7** | - | - | F5 · F7 · F11 · F12 · F19 | F18 · F27 | - |
+| **S ≤ 6** | - | - | F22 · F20 | F10 · F6 | F28 |
+
+### Legenda de risco
+
+| Nível | Critério | Falhas |
+|-------|----------|--------|
+| Alto  | RPN >= 180 | F8 (225), F21 (240), F24 (192), F29 (210), F13 (180), F14 (180), F25 (180), F28 (180) |
+| Médio | RPN 120–179 | F2, F3, F4, F5, F9, F12, F15, F17, F18, F20, F23, F26, F27, F30 |
+| Baixo | RPN < 120 | F1, F6, F7, F10, F11, F19, F22 |
 
 ---
 
