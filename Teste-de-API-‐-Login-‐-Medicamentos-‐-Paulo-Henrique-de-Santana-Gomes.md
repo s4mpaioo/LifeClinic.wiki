@@ -5,414 +5,6 @@
 Endpoint
 
 ```
-POST /api/auth/login
-```
-
-Partições de Equivalência - Login de Usuário
-
-| Índice | Partição | Descrição | Resultado Esperado |
-| ------ | -------- | --------- | ------------------ |
-| P1 | E-mail não preenchido | Campo e-mail enviado vazio na requisição | Erro: e-mail e senha são obrigatórios |
-| P2 | Senha não preenchida | Campo senha enviado vazio na requisição | Erro: e-mail e senha são obrigatórios |
-| P3 | E-mail não cadastrado | E-mail válido que não existe no sistema | Erro: e-mail ou senha incorretos |
-| P4 | Senha incorreta | E-mail cadastrado com senha errada | Erro: e-mail ou senha incorretos |
-| P5 | Credenciais válidas | E-mail e senha corretos de usuário cadastrado | Login realizado com sucesso |
-
----
-
-### Casos de teste
-
-**CT01 - Partição P1: E-mail não preenchido**
-
-```json
-{
-  "email": "",
-  "senha": "senha123"
-}
-```
-
-**Resultado esperado**
-
-```
-400 - E-mail e senha são obrigatórios
-```
-
----
-
-**CT02 - Partição P2: Senha não preenchida**
-
-```json
-{
-  "email": "usuario@email.com",
-  "senha": ""
-}
-```
-
-**Resultado esperado**
-
-```
-400 - E-mail e senha são obrigatórios
-```
-
----
-
-**CT03 - Partição P3: E-mail não cadastrado**
-
-```json
-{
-  "email": "naoexiste@email.com",
-  "senha": "senha123"
-}
-```
-
-**Resultado esperado**
-
-```
-401 - E-mail ou senha incorretos
-```
-
----
-
-**CT04 - Partição P4: Senha incorreta**
-
-```json
-{
-  "email": "fernanda.novo@email.com",
-  "senha": "senhaerrada"
-}
-```
-
-**Resultado esperado**
-
-```
-401 - E-mail ou senha incorretos
-```
-
----
-
-**CT05 - Partição P5: Credenciais válidas**
-
-```json
-{
-  "email": "fernanda.novo@email.com",
-  "senha": "senha123"
-}
-```
-
-**Resultado esperado**
-
-```
-200 - Login realizado com sucesso
-```
-
----
-
-## Documentação Endpoint
-
-Endpoint
-
-```
-POST /api/auth/login
-```
-
-**Descrição**
-
-Responsável pela autenticação de pacientes cadastrados no sistema. Retorna um token JWT em caso de sucesso.
-
-**Requisição**
-
-**Headers**
-
-```
-Content-Type application/json
-```
-
-**Body**
-
-```json
-{
-  "email": "string",
-  "senha": "string"
-}
-```
-
-**Respostas**
-
-**200 - Login realizado com sucesso**
-
-```json
-{
-  "message": "Login realizado com sucesso!",
-  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
-  "usuario": {
-    "id": "a1b2c3d4",
-    "nome": "Fernanda Lima",
-    "email": "fernanda.novo@email.com",
-    "perfil": "paciente"
-  }
-}
-```
-
-**400 - Campos obrigatórios ausentes**
-
-```json
-{ "error": "E-mail e senha são obrigatórios." }
-```
-
-**401 - Credenciais inválidas**
-
-```json
-{ "error": "E-mail ou senha incorretos." }
-```
-
-## Implementação no Postman
-
-```
-POST http://localhost:3000/api/auth/login
-```
-
-| Key | Value |
-| --- | ----- |
-| Content-Type | application/json |
-
-**Autenticação**
-
-Não aplicável
-
-**Caso de Teste 01 - E-mail não preenchido**
-
-**Body (Request)**
-
-```json
-{
-  "email": "",
-  "senha": "senha123"
-}
-```
-
-**Testes (Postman - Tests)**
-
-```javascript
-pm.test("Status code deve ser 400", function () {
-    pm.response.to.have.status(400);
-});
-pm.test("Mensagem de campos obrigatórios", function () {
-    var json = pm.response.json();
-    pm.expect(json.error).to.eql("E-mail e senha são obrigatórios.");
-});
-```
-
-**Caso de Teste 02 - Senha não preenchida**
-
-**Body (Request)**
-
-```json
-{
-  "email": "usuario@email.com",
-  "senha": ""
-}
-```
-
-**Testes (Postman - Tests)**
-
-```javascript
-pm.test("Status code deve ser 400", function () {
-    pm.response.to.have.status(400);
-});
-pm.test("Mensagem de campos obrigatórios", function () {
-    var json = pm.response.json();
-    pm.expect(json.error).to.eql("E-mail e senha são obrigatórios.");
-});
-```
-
-**Caso de Teste 03 - E-mail não cadastrado**
-
-**Body (Request)**
-
-```json
-{
-  "email": "naoexiste@email.com",
-  "senha": "senha123"
-}
-```
-
-**Testes (Postman - Tests)**
-
-```javascript
-pm.test("Status code deve ser 401", function () {
-    pm.response.to.have.status(401);
-});
-pm.test("Mensagem de credenciais inválidas", function () {
-    var json = pm.response.json();
-    pm.expect(json.error).to.eql("E-mail ou senha incorretos.");
-});
-```
-
-**Caso de Teste 04 - Senha incorreta**
-
-**Body (Request)**
-
-```json
-{
-  "email": "fernanda.novo@email.com",
-  "senha": "senhaerrada"
-}
-```
-
-**Testes (Postman - Tests)**
-
-```javascript
-pm.test("Status code deve ser 401", function () {
-    pm.response.to.have.status(401);
-});
-pm.test("Mensagem de credenciais inválidas", function () {
-    var json = pm.response.json();
-    pm.expect(json.error).to.eql("E-mail ou senha incorretos.");
-});
-```
-
-**Caso de Teste 05 - Credenciais válidas**
-
-**Body (Request)**
-
-```json
-{
-  "email": "fernanda.novo@email.com",
-  "senha": "senha123"
-}
-```
-
-**Testes (Postman - Tests)**
-
-```javascript
-pm.test("Status code deve ser 200", function () {
-    pm.response.to.have.status(200);
-});
-pm.test("Mensagem de sucesso", function () {
-    var json = pm.response.json();
-    pm.expect(json.message).to.eql("Login realizado com sucesso!");
-});
-pm.test("Token JWT retornado", function () {
-    var json = pm.response.json();
-    pm.expect(json.token).to.be.a("string");
-});
-```
-
-## Relatório de Execução de Testes — API de Login
-
-**Endpoint testado**
-
-```
-POST /api/auth/login
-```
-
-**Ambiente de testes**
-
-- Ferramenta: Postman
-- Ambiente: Local (localhost)
-- Base URL: http://localhost:3000
-- Data de execução: 11/06/2026
-
-**Casos de Teste e Evidências**
-
-**CT01 - E-mail não preenchido**
-
-**Resultado esperado:** 400 - E-mail e senha são obrigatórios
-
-**Resultado obtido:** 400 - E-mail e senha são obrigatórios
-
-**Status:** Aprovado
-
-**Evidência (Response Body - Postman)**
-
-```json
-{ "error": "E-mail e senha são obrigatórios." }
-```
-
-**CT02 - Senha não preenchida**
-
-**Resultado esperado:** 400 - E-mail e senha são obrigatórios
-
-**Resultado obtido:** 400 - E-mail e senha são obrigatórios
-
-**Status:** Aprovado
-
-**Evidência (Response Body - Postman)**
-
-```json
-{ "error": "E-mail e senha são obrigatórios." }
-```
-
-**CT03 - E-mail não cadastrado**
-
-**Resultado esperado:** 401 - E-mail ou senha incorretos
-
-**Resultado obtido:** 401 - E-mail ou senha incorretos
-
-**Status:** Aprovado
-
-**Evidência (Response Body - Postman)**
-
-```json
-{ "error": "E-mail ou senha incorretos." }
-```
-
-**CT04 - Senha incorreta**
-
-**Resultado esperado:** 401 - E-mail ou senha incorretos
-
-**Resultado obtido:** 401 - E-mail ou senha incorretos
-
-**Status:** Aprovado
-
-**Evidência (Response Body - Postman)**
-
-```json
-{ "error": "E-mail ou senha incorretos." }
-```
-
-**CT05 - Credenciais válidas**
-
-**Resultado esperado:** 200 - Login realizado com sucesso
-
-**Resultado obtido:** 200 - Login realizado com sucesso
-
-**Status:** Aprovado
-
-**Evidência (Response Body - Postman)**
-
-```json
-{
-  "message": "Login realizado com sucesso!",
-  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
-  "usuario": {
-    "id": "a1b2c3d4",
-    "nome": "Fernanda Lima",
-    "email": "fernanda.novo@email.com",
-    "perfil": "paciente"
-  }
-}
-```
-
-## Resumo dos resultados
-
-| Total de testes | Aprovados | Reprovados |
-| --------------- | --------- | ---------- |
-| 5               | 5         | 0          |
-
-## Conclusão
-
-Os testes executados apresentaram conformidade com o comportamento esperado do endpoint. O sistema rejeitou corretamente tentativas de login com e-mail ou senha ausentes, retornou erro adequado para credenciais inválidas — tanto e-mail não cadastrado quanto senha incorreta — e realizou o login com sucesso quando as credenciais eram válidas, retornando o token JWT.
-
----
-
-# Segundo teste de API
-
-## Modelagem de teste de API - Particionamento de Equivalência
-
-Endpoint
-
-```
 DELETE /api/medicamentos/:id
 ```
 
@@ -597,7 +189,7 @@ DELETE /api/medicamentos/:id
 - Ferramenta: Postman
 - Ambiente: Local (localhost)
 - Base URL: http://localhost:3000
-- Data de execução: 11/06/2026
+- Data de execução: 12/06/2026
 
 **Casos de Teste e Evidências**
 
@@ -652,3 +244,147 @@ DELETE /api/medicamentos/:id
 ## Conclusão
 
 Os testes executados apresentaram conformidade com o comportamento esperado do endpoint. O sistema rejeitou corretamente tentativas de remoção para medicamentos inexistentes e medicamentos pertencentes a outro paciente, e removeu com sucesso o medicamento quando o ID era válido e pertencia ao paciente autenticado.
+
+---
+
+# Teste de interface 
+
+## Interface
+
+`http://localhost:5501/frontend/dashboard.html`
+`http://localhost:5501/frontend/consultas.html`
+
+## Tabela de Decisão
+
+| Condição / Regra | CTUI05 | CTUI06 |
+|---|---|---|
+| R1 — Token válido no localStorage | S | S |
+| R2 — Tela Dashboard acessada | S | N |
+| R3 — Tela Consultas acessada | N | S |
+| Resultado esperado | Dashboard carregado | Consultas carregada |
+
+## Casos de Teste Derivados da Tabela de Decisão
+
+**CTUI05 — Validação da Regra**
+
+| Campo | Valor |
+|---|---|
+| lc_token | token_teste |
+| lc_usuario | {"nome":"Pedro"} |
+| Tela acessada | dashboard.html |
+
+**Resultado esperado:**
+
+```
+Dashboard carregado exibindo: "Bem-vindo", "Agendar Consulta", "Minhas Consultas", "Meus Medicamentos" e elemento nomeUsuario visível.
+```
+
+**CTUI06 — Validação da Regra**
+
+| Campo | Valor |
+|---|---|
+| lc_token | token_teste |
+| lc_usuario | {"nome":"Pedro"} |
+| Tela acessada | consultas.html |
+
+**Resultado esperado:**
+
+```
+Tela de consultas carregada exibindo: "Histórico e Agendamentos", "Nova Consulta", tabela tabelaConsultas, botões btnAnterior e btnProximo visíveis.
+```
+
+## Implementação — Robot Framework com SeleniumLibrary
+
+**Suite de Teste — ui_tests.robot**
+
+```robot
+*** Settings ***
+Library    SeleniumLibrary
+
+*** Variables ***
+${URL}        http://localhost:5501/frontend
+${BROWSER}    chrome
+
+*** Keywords ***
+Realizar Login Fake
+    Execute Javascript    localStorage.setItem('lc_token','token_teste')
+    Execute Javascript    localStorage.setItem('lc_usuario','{"nome":"Pedro"}')
+
+Abrir Sistema Logado
+    Open Browser    ${URL}/index.html    ${BROWSER}
+    Maximize Browser Window
+    Sleep    2s
+    Realizar Login Fake
+    Sleep    1s
+
+*** Test Cases ***
+CTUI05 - Validar Dashboard
+    [Documentation]    Verifica se o dashboard é carregado corretamente após autenticação.
+    Abrir Sistema Logado
+    Go To    http://localhost:5501/frontend/dashboard.html
+    Sleep    2s
+    Wait Until Page Contains    Bem-vindo
+    Wait Until Page Contains    Agendar Consulta
+    Wait Until Page Contains    Minhas Consultas
+    Wait Until Page Contains    Meus Medicamentos
+    Element Should Be Visible    id=nomeUsuario
+    Close Browser
+
+CTUI06 - Validar Tela Consultas
+    [Documentation]    Verifica se a tela de consultas é carregada corretamente.
+    Abrir Sistema Logado
+    Go To    http://localhost:5501/frontend/consultas.html
+    Sleep    2s
+    Wait Until Page Contains    Histórico e Agendamentos
+    Wait Until Page Contains    Nova Consulta
+    Element Should Be Visible    id=tabelaConsultas
+    Element Should Be Visible    id=btnAnterior
+    Element Should Be Visible    id=btnProximo
+    Close Browser
+```
+
+**Comando de execução utilizado**
+
+```bash
+python -m robot ui_tests.robot
+```
+
+## Resultados da Execução
+
+**Ambiente de Testes**
+
+| Item | Valoor |
+|---|---|
+| Ferramenta | Robot Framework |
+| Biblioteca | SeleniumLibrary |
+| Navegador | Google Chrome |
+| Ambiente | Localhost |
+| URL | http://localhost:5501/frontend/ |
+| Data de execução | 12/06/2026 |
+
+**Evidências dos Casos de Teste**
+
+| Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
+|---|---|---|---|
+| CTUI05 — Validar Dashboard | Dashboard carregado com textos e elemento nomeUsuario visível | Dashboard carregado com textos e elemento nomeUsuario visível | Aprovado |
+| CTUI06 — Validar Tela Consultas | Tela carregada com tabela e botões de paginação visíveis | Tela carregada com tabela e botões de paginação visíveis | Aprovado |
+
+## Arquivos de Evidência da Execução
+
+Os arquivos abaixo foram gerados automaticamente pelo Robot Framework após a execução da suíte de testes:
+
+| Arquivo | Descrição | Link |
+|---|---|---|
+| `report.html` | Resumo executivo da execução dos testes | report.html |
+| `log.html` | Log detalhado da execução dos testes | log.html |
+| `output.xml` | Resultado bruto da execução dos testes | output.xml |
+
+## Resumo dos Resultados
+
+| Total de testes | Aprovados | Reprovados |
+|---|---|---|
+| 2 | 2 | 0 |
+
+## Conclusão
+
+Os testes automatizados executados utilizando Robot Framework e SeleniumLibrary apresentaram conformidade com o comportamento esperado das telas de Dashboard e Consultas, sem divergências entre os resultados esperados e os resultados obtidos.
