@@ -275,7 +275,7 @@ POST /api/auth/cadastro
 - Ferramenta: Postman
 - Ambiente: Local (localhost)
 - Base URL: http://localhost:3000
-- Data de execução: 01/06/2026
+- Data de execução: 11/06/2026
 
 **Casos de Teste e Evidências**
 
@@ -539,7 +539,7 @@ PATCH /api/consultas/:id/cancelar
 - Ferramenta: Postman
 - Ambiente: Local (localhost)
 - Base URL: http://localhost:3000
-- Data de execução: 01/06/2026
+- Data de execução: 11/06/2026
 
 **Casos de Teste e Evidências**
 
@@ -745,7 +745,7 @@ http://localhost:3000/agendar.html
 - Navegador: Google Chrome
 - Ambiente: Local (localhost)
 - Base URL: http://localhost:3000
-- Data de execução: 01/06/2026
+- Data de execução: 11/06/2026
 
 **Casos de Teste e Evidências**
 
@@ -931,7 +931,7 @@ http://localhost:3000/medicamentos.html
 - Navegador: Google Chrome
 - Ambiente: Local (localhost)
 - Base URL: http://localhost:3000
-- Data de execução: 01/06/2026
+- Data de execução: 11/06/2026
 
 **Casos de Teste e Evidências**
 
