@@ -648,3 +648,148 @@ POST /api/medicos
 ## Conclusão
 
 Os testes executados demonstram que o endpoint GET /api/medicos está funcionando corretamente, permitindo acesso apenas para usuários autenticados e retornando a lista de médicos quando um token válido é fornecido.
+
+---
+
+# Modelagem de Teste Web 
+
+## Interface
+
+`http://localhost:5501/frontend/dashboard.html`
+`http://localhost:5501/frontend/consultas.html`
+
+## Tabela de Decisão
+
+| Condição / Regra | CTUI05 | CTUI06 |
+|---|---|---|
+| R1 — Token válido no localStorage | S | S |
+| R2 — Tela Dashboard acessada | S | N |
+| R3 — Tela Consultas acessada | N | S |
+| Resultado esperado | Dashboard carregado | Consultas carregada |
+
+## Casos de Teste Derivados da Tabela de Decisão
+
+**CTUI05 — Validação da Regra**
+
+| Campo | Valor |
+|---|---|
+| lc_token | token_teste |
+| lc_usuario | {"nome":"Pedro"} |
+| Tela acessada | dashboard.html |
+
+**Resultado esperado:**
+
+```
+Dashboard carregado exibindo: "Bem-vindo", "Agendar Consulta", "Minhas Consultas", "Meus Medicamentos" e elemento nomeUsuario visível.
+```
+
+**CTUI06 — Validação da Regra**
+
+| Campo | Valor |
+|---|---|
+| lc_token | token_teste |
+| lc_usuario | {"nome":"Pedro"} |
+| Tela acessada | consultas.html |
+
+**Resultado esperado:**
+
+```
+Tela de consultas carregada exibindo: "Histórico e Agendamentos", "Nova Consulta", tabela tabelaConsultas, botões btnAnterior e btnProximo visíveis.
+```
+
+## Implementação — Robot Framework com SeleniumLibrary
+
+**Suite de Teste — ui_tests.robot**
+
+```robot
+*** Settings ***
+Library    SeleniumLibrary
+
+*** Variables ***
+${URL}        http://localhost:5501/frontend
+${BROWSER}    chrome
+
+*** Keywords ***
+Realizar Login Fake
+    Execute Javascript    localStorage.setItem('lc_token','token_teste')
+    Execute Javascript    localStorage.setItem('lc_usuario','{"nome":"Pedro"}')
+
+Abrir Sistema Logado
+    Open Browser    ${URL}/index.html    ${BROWSER}
+    Maximize Browser Window
+    Sleep    2s
+    Realizar Login Fake
+    Sleep    1s
+
+*** Test Cases ***
+CTUI05 - Validar Dashboard
+    [Documentation]    Verifica se o dashboard é carregado corretamente após autenticação.
+    Abrir Sistema Logado
+    Go To    http://localhost:5501/frontend/dashboard.html
+    Sleep    2s
+    Wait Until Page Contains    Bem-vindo
+    Wait Until Page Contains    Agendar Consulta
+    Wait Until Page Contains    Minhas Consultas
+    Wait Until Page Contains    Meus Medicamentos
+    Element Should Be Visible    id=nomeUsuario
+    Close Browser
+
+CTUI06 - Validar Tela Consultas
+    [Documentation]    Verifica se a tela de consultas é carregada corretamente.
+    Abrir Sistema Logado
+    Go To    http://localhost:5501/frontend/consultas.html
+    Sleep    2s
+    Wait Until Page Contains    Histórico e Agendamentos
+    Wait Until Page Contains    Nova Consulta
+    Element Should Be Visible    id=tabelaConsultas
+    Element Should Be Visible    id=btnAnterior
+    Element Should Be Visible    id=btnProximo
+    Close Browser
+```
+
+**Comando de execução utilizado**
+
+```bash
+python -m robot ui_tests.robot
+```
+
+## Resultados da Execução
+
+**Ambiente de Testes**
+
+| Item | Valoor |
+|---|---|
+| Ferramenta | Robot Framework |
+| Biblioteca | SeleniumLibrary |
+| Navegador | Google Chrome |
+| Ambiente | Localhost |
+| URL | http://localhost:5501/frontend/ |
+| Data de execução | 12/06/2026 |
+
+**Evidências dos Casos de Teste**
+
+| Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
+|---|---|---|---|
+| CTUI05 — Validar Dashboard | Dashboard carregado com textos e elemento nomeUsuario visível | Dashboard carregado com textos e elemento nomeUsuario visível | Aprovado |
+| CTUI06 — Validar Tela Consultas | Tela carregada com tabela e botões de paginação visíveis | Tela carregada com tabela e botões de paginação visíveis | Aprovado |
+
+## Arquivos de Evidência da Execução
+
+Os arquivos abaixo foram gerados automaticamente pelo Robot Framework após a execução da suíte de testes:
+
+| Arquivo | Descrição | Link |
+|---|---|---|
+| `report.html` | Resumo executivo da execução dos testes | [Abrir report.html](https://github.com/s4mpaioo/LifeClinic/blob/main/evid%C3%AAnciasmarina/report.html) |
+| `log.html` | Log detalhado da execução dos testes | [Abrir log.html](https://github.com/s4mpaioo/LifeClinic/blob/main/evid%C3%AAnciasmarina/log.html) |
+| `output.xml` | Resultado bruto da execução dos testes | [Abrir output.xml](https://github.com/s4mpaioo/LifeClinic/blob/main/evid%C3%AAnciasmarina/output.xml) |
+
+## Resumo dos Resultados
+
+| Total de testes | Aprovados | Reprovados |
+|---|---|---|
+| 2 | 2 | 0 |
+
+## Conclusão
+
+Os testes automatizados executados utilizando Robot Framework e SeleniumLibrary apresentaram conformidade com o comportamento esperado das telas de Dashboard e Consultas, sem divergências entre os resultados esperados e os resultados obtidos.
+
