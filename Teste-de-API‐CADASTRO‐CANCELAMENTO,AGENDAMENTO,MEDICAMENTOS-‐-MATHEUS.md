@@ -915,9 +915,9 @@ Os arquivos abaixo foram gerados automaticamente pelo Robot Framework após a ex
  
 | Arquivo | Descrição | Link |
 | ------- | --------- | ---- |
-| report.html | Resumo executivo da execução dos testes | [Abrir report.html](https://github.com/s4mpaioo/LifeClinic/blob/main/Teste%20Robot%20Matheus%20Campos%20Ferrari/report.html) |
-| log.html | Log detalhado da execução dos testes | [Abrir log.html](https://github.com/s4mpaioo/LifeClinic/blob/main/Teste%20Robot%20Matheus%20Campos%20Ferrari/log.html) |
-| output.xml | Resultado bruto da execução dos testes | [Abrir output.xml](https://github.com/s4mpaioo/LifeClinic/blob/main/Teste%20Robot%20Matheus%20Campos%20Ferrari/output.xml) |
+| report.html | Resumo executivo da execução dos testes | [Abrir report.html](https://github.com/s4mpaioo/LifeClinic/blob/main/report.html) |
+| log.html | Log detalhado da execução dos testes | [Abrir log.html](https://github.com/s4mpaioo/LifeClinic/blob/main/log.html) |
+| output.xml | Resultado bruto da execução dos testes | [Abrir output.xml](https://github.com/s4mpaioo/LifeClinic/blob/main/output.xml) |
  
 ## Resumo dos resultados
  
@@ -1141,10 +1141,10 @@ Os arquivos abaixo foram gerados automaticamente pelo Robot Framework após a ex
  
 | Arquivo | Descrição | Link |
 | ------- | --------- | ---- |
-| report.html | Resumo executivo da execução dos testes | [Abrir report.html](https://github.com/s4mpaioo/LifeClinic/blob/main/Teste%20Robot%20Matheus%20Campos%20Ferrari/report.html) |
-| log.html | Log detalhado da execução dos testes | [Abrir log.html](https://github.com/s4mpaioo/LifeClinic/blob/main/Teste%20Robot%20Matheus%20Campos%20Ferrari/log.html) |
-| output.xml | Resultado bruto da execução dos testes | [Abrir output.xml](https://github.com/s4mpaioo/LifeClinic/blob/main/Teste%20Robot%20Matheus%20Campos%20Ferrari/output.xml) |
- 
+| report.html | Resumo executivo da execução dos testes | [Abrir report.html](https://github.com/s4mpaioo/LifeClinic/blob/main/report.html) |
+| log.html | Log detalhado da execução dos testes | [Abrir log.html](https://github.com/s4mpaioo/LifeClinic/blob/main/log.html) |
+| output.xml | Resultado bruto da execução dos testes | [Abrir output.xml](https://github.com/s4mpaioo/LifeClinic/blob/main/output.xml) |
+
 ## Resumo dos resultados
  
 | Total de testes | Aprovados | Reprovados |
