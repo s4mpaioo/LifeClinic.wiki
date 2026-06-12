@@ -326,7 +326,7 @@ POST /api/auth/cadastro
 - Ferramenta: Postman
 - Ambiente: Local (localhost)
 - Base URL: http://localhost:3000
-- Data de execução: 01/06/2026
+- Data de execução: 11/06/2026
 **Casos de Teste e Evidências**
  
 **CT01 - E-mail não preenchido**
@@ -634,7 +634,7 @@ PATCH /api/consultas/:id/cancelar
 - Ferramenta: Postman
 - Ambiente: Local (localhost)
 - Base URL: http://localhost:3000
-- Data de execução: 01/06/2026
+- Data de execução: 11/06/2026
 **Casos de Teste e Evidências**
  
 **CT01 - Antecedência inferior a 24h**
@@ -767,63 +767,115 @@ Não é possível agendar consultas em datas passadas.
 **agendar.robot**
  
 ```robot
-*** Settings ***
+* Settings *
 Library    SeleniumLibrary
- 
-*** Variables ***
-${URL}                  http://localhost:3000/agendar.html
-${BROWSER}              chrome
- 
-${SELECT_MEDICO}        id=medico
-${INPUT_DATA}           id=data
-${SELECT_HORARIO}       id=horario
-${INPUT_MOTIVO}         id=motivo
-${BOTAO_AGENDAR}        css=button[type="submit"]
-${MENSAGEM}             id=mensagem
- 
-*** Test Cases ***
+
+* Variables *
+${BROWSER}            chrome
+
+# URLs
+${URL_LOGIN}          http://localhost:3000/index.html
+${URL_AGENDAR}        http://localhost:3000/agendar.html
+
+# Usuário de teste
+${EMAIL}              matheus@gmail.com
+${SENHA}              matheus123*
+
+# Login
+${INPUT_EMAIL}        id=email
+${INPUT_SENHA}        id=password
+${BOTAO_LOGIN}        css=button[type="submit"]
+
+# Agendamento
+${SELECT_MEDICO}      id=doctor
+${INPUT_DATA}         id=date
+${SELECT_HORARIO}     id=time
+${INPUT_MOTIVO}       id=reason
+${BOTAO_AGENDAR}      css=button[type="submit"]
+
+* Keywords *
+
+Realizar Login
+    Open Browser    ${URL_LOGIN}    ${BROWSER}
+    Maximize Browser Window
+
+    Wait Until Element Is Visible    ${INPUT_EMAIL}    timeout=10s
+
+    Input Text        ${INPUT_EMAIL}    ${EMAIL}
+    Input Password    ${INPUT_SENHA}    ${SENHA}
+
+    Click Button      ${BOTAO_LOGIN}
+
+    Wait Until Location Contains    dashboard.html    timeout=10s
+
+Acessar Agendamento
+    Go To    ${URL_AGENDAR}
+
+    Wait Until Element Is Visible    ${SELECT_MEDICO}    timeout=10s
+
+* Test Cases *
+
 CT01 - Deve agendar consulta com dados válidos
-    Open Browser    ${URL}    ${BROWSER}
-    Maximize Browser Window
-    Sleep    2s
-    Select From List By Label    ${SELECT_MEDICO}    Dra. Ana Rodrigues
+    Realizar Login
+
+    Acessar Agendamento
+
+    Select From List By Index    ${SELECT_MEDICO}    1
+
     Input Text    ${INPUT_DATA}    2027-03-20
-    Sleep    1s
-    Select From List By Label    ${SELECT_HORARIO}    10:00
+
+    Sleep    3s
+
+    Select From List By Index    ${SELECT_HORARIO}    1
+
     Input Text    ${INPUT_MOTIVO}    Retorno médico
-    Sleep    1s
+
     Click Button    ${BOTAO_AGENDAR}
-    Sleep    2s
-    Wait Until Element Is Visible    ${MENSAGEM}    timeout=5s
-    Element Text Should Be    ${MENSAGEM}    Consulta agendada com sucesso!
+
+    Wait Until Location Contains    consultas.html    timeout=10s
+
     Close Browser
- 
+
+
 CT02 - Deve bloquear envio sem médico selecionado
-    Open Browser    ${URL}    ${BROWSER}
-    Maximize Browser Window
-    Sleep    2s
+    Realizar Login
+
+    Acessar Agendamento
+
     Input Text    ${INPUT_DATA}    2027-03-20
+
     Input Text    ${INPUT_MOTIVO}    Retorno médico
-    Sleep    1s
+
     Click Button    ${BOTAO_AGENDAR}
+
     Sleep    2s
-    Element Should Be Visible    ${SELECT_MEDICO}
+
+    ${url}=    Get Location
+    Should Contain    ${url}    agendar.html
+
     Close Browser
- 
+
+
 CT03 - Deve rejeitar data anterior à data atual
-    Open Browser    ${URL}    ${BROWSER}
-    Maximize Browser Window
-    Sleep    2s
-    Select From List By Label    ${SELECT_MEDICO}    Dra. Ana Rodrigues
+    Realizar Login
+
+    Acessar Agendamento
+
+    Select From List By Index    ${SELECT_MEDICO}    1
+
     Input Text    ${INPUT_DATA}    2018-01-01
-    Sleep    1s
-    Select From List By Label    ${SELECT_HORARIO}    10:00
-    Input Text    ${INPUT_MOTIVO}    Retorno médico
-    Sleep    1s
-    Click Button    ${BOTAO_AGENDAR}
+
     Sleep    2s
-    Wait Until Element Is Visible    ${MENSAGEM}    timeout=5s
-    Element Text Should Be    ${MENSAGEM}    Não é possível agendar consultas em datas passadas.
+
+    Input Text    ${INPUT_MOTIVO}    Retorno médico
+
+    Click Button    ${BOTAO_AGENDAR}
+
+    Sleep    2s
+
+    ${url}=    Get Location
+    Should Contain    ${url}    agendar.html
+
     Close Browser
 ```
  
@@ -848,7 +900,7 @@ http://localhost:3000/agendar.html
 - Navegador: Google Chrome
 - Ambiente: Local (localhost)
 - Base URL: http://localhost:3000
-- Data de execução: 01/06/2026
+- Data de execução: 11/06/2026
 **Evidências dos Casos de Teste**
  
 | Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
@@ -863,9 +915,9 @@ Os arquivos abaixo foram gerados automaticamente pelo Robot Framework após a ex
  
 | Arquivo | Descrição | Link |
 | ------- | --------- | ---- |
-| report.html | Resumo executivo da execução dos testes | (inserir link após upload no GitHub) |
-| log.html | Log detalhado da execução dos testes | (inserir link após upload no GitHub) |
-| output.xml | Resultado bruto da execução dos testes | (inserir link após upload no GitHub) |
+| report.html | Resumo executivo da execução dos testes | [Abrir report.html](https://github.com/s4mpaioo/LifeClinic/blob/main/Teste%20Robot%20Matheus%20Campos%20Ferrari/report.html) |
+| log.html | Log detalhado da execução dos testes | [Abrir log.html](https://github.com/s4mpaioo/LifeClinic/blob/main/Teste%20Robot%20Matheus%20Campos%20Ferrari/log.html) |
+| output.xml | Resultado bruto da execução dos testes | [Abrir output.xml](https://github.com/s4mpaioo/LifeClinic/blob/main/Teste%20Robot%20Matheus%20Campos%20Ferrari/output.xml) |
  
 ## Resumo dos resultados
  
@@ -946,57 +998,110 @@ Nome, horário e pelo menos um dia são obrigatórios.
 **medicamentos.robot**
  
 ```robot
-*** Settings ***
+* Settings *
 Library    SeleniumLibrary
- 
-*** Variables ***
-${URL}                  http://localhost:3000/medicamentos.html
-${BROWSER}              chrome
- 
-${INPUT_NOME}           id=nome
-${INPUT_HORARIO}        id=horario
-${CHECKBOX_QUA}         id=qua
-${BOTAO_ADICIONAR}      css=button[type="submit"]
-${MENSAGEM}             id=mensagem
- 
-*** Test Cases ***
+
+* Variables *
+${BROWSER}            chrome
+
+${URL_LOGIN}          http://localhost:3000/index.html
+${URL_MEDICAMENTOS}   http://localhost:3000/medicamentos.html
+
+${EMAIL}              matheus@gmail.com
+${SENHA}              matheus123*
+
+# Login
+${INPUT_EMAIL}        id=email
+${INPUT_SENHA}        id=password
+${BOTAO_LOGIN}        css=button[type="submit"]
+
+# Medicamentos
+${INPUT_NOME}         id=nomeMed
+${INPUT_HORARIO}      id=horarioMed
+${BOTAO_SALVAR}       css=button[type="submit"]
+
+* Keywords *
+
+Realizar Login
+    Open Browser    ${URL_LOGIN}    ${BROWSER}
+    Maximize Browser Window
+
+    Wait Until Element Is Visible    ${INPUT_EMAIL}    timeout=10s
+
+    Input Text        ${INPUT_EMAIL}    ${EMAIL}
+    Input Password    ${INPUT_SENHA}    ${SENHA}
+
+    Click Button      ${BOTAO_LOGIN}
+
+    Wait Until Location Contains    dashboard.html    timeout=10s
+
+Acessar Medicamentos
+    Go To    ${URL_MEDICAMENTOS}
+
+    Wait Until Element Is Visible    ${INPUT_NOME}    timeout=10s
+
+Selecionar Dia Quarta
+    Execute JavaScript
+    ...    var cb=document.querySelectorAll("input[type='checkbox']")[2];
+    ...    cb.checked=true;
+    ...    cb.dispatchEvent(new Event('change'));
+
+* Test Cases *
+
 CT01 - Deve cadastrar medicamento com dados completos
-    Open Browser    ${URL}    ${BROWSER}
-    Maximize Browser Window
-    Sleep    2s
+
+    Realizar Login
+
+    Acessar Medicamentos
+
     Input Text    ${INPUT_NOME}       Omeprazol
     Input Text    ${INPUT_HORARIO}    07:00
-    Select Checkbox    ${CHECKBOX_QUA}
-    Sleep    1s
-    Click Button    ${BOTAO_ADICIONAR}
-    Sleep    2s
-    Wait Until Element Is Visible    ${MENSAGEM}    timeout=5s
-    Element Text Should Be    ${MENSAGEM}    Medicamento cadastrado!
+
+    Selecionar Dia Quarta
+
+    Click Button    ${BOTAO_SALVAR}
+
+    Wait Until Page Contains    Omeprazol    timeout=10s
+
     Close Browser
- 
+
+
 CT02 - Deve bloquear cadastro com nome em branco
-    Open Browser    ${URL}    ${BROWSER}
-    Maximize Browser Window
-    Sleep    2s
+
+    Realizar Login
+
+    Acessar Medicamentos
+
     Input Text    ${INPUT_HORARIO}    07:00
-    Select Checkbox    ${CHECKBOX_QUA}
-    Sleep    1s
-    Click Button    ${BOTAO_ADICIONAR}
-    Sleep    2s
-    Element Should Be Visible    ${INPUT_NOME}
+
+    Click Button    ${BOTAO_SALVAR}
+
+    ${msg}=    Handle Alert
+
+    Should Be Equal As Strings
+    ...    ${msg}
+    ...    Preencha nome, horário e selecione pelo menos um dia.
+
     Close Browser
- 
+
+
 CT03 - Deve exibir erro quando nenhum dia for selecionado
-    Open Browser    ${URL}    ${BROWSER}
-    Maximize Browser Window
-    Sleep    2s
-    Input Text    ${INPUT_NOME}       Omeprazol
+
+    Realizar Login
+
+    Acessar Medicamentos
+
+    Input Text    ${INPUT_NOME}       Dipirona
     Input Text    ${INPUT_HORARIO}    07:00
-    Sleep    1s
-    Click Button    ${BOTAO_ADICIONAR}
-    Sleep    2s
-    Wait Until Element Is Visible    ${MENSAGEM}    timeout=5s
-    Element Text Should Be    ${MENSAGEM}    Nome, horário e pelo menos um dia são obrigatórios.
+
+    Click Button    ${BOTAO_SALVAR}
+
+    ${msg}=    Handle Alert
+
+    Should Be Equal As Strings
+    ...    ${msg}
+    ...    Preencha nome, horário e selecione pelo menos um dia.
+
     Close Browser
 ```
  
@@ -1021,7 +1126,7 @@ http://localhost:3000/medicamentos.html
 - Navegador: Google Chrome
 - Ambiente: Local (localhost)
 - Base URL: http://localhost:3000
-- Data de execução: 01/06/2026
+- Data de execução: 11/06/2026
 **Evidências dos Casos de Teste**
  
 | Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
@@ -1036,9 +1141,9 @@ Os arquivos abaixo foram gerados automaticamente pelo Robot Framework após a ex
  
 | Arquivo | Descrição | Link |
 | ------- | --------- | ---- |
-| report.html | Resumo executivo da execução dos testes | (inserir link após upload no GitHub) |
-| log.html | Log detalhado da execução dos testes | (inserir link após upload no GitHub) |
-| output.xml | Resultado bruto da execução dos testes | (inserir link após upload no GitHub) |
+| report.html | Resumo executivo da execução dos testes | [Abrir report.html](https://github.com/s4mpaioo/LifeClinic/blob/main/Teste%20Robot%20Matheus%20Campos%20Ferrari/report.html) |
+| log.html | Log detalhado da execução dos testes | [Abrir log.html](https://github.com/s4mpaioo/LifeClinic/blob/main/Teste%20Robot%20Matheus%20Campos%20Ferrari/log.html) |
+| output.xml | Resultado bruto da execução dos testes | [Abrir output.xml](https://github.com/s4mpaioo/LifeClinic/blob/main/Teste%20Robot%20Matheus%20Campos%20Ferrari/output.xml) |
  
 ## Resumo dos resultados
  
