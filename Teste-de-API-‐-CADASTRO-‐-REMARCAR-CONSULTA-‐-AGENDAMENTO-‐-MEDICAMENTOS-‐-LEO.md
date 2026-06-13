@@ -639,403 +639,144 @@ PUT /api/consultas/:id/remarcar
  
 Os testes executados apresentaram conformidade com o comportamento esperado do endpoint. O sistema rejeitou remarcações para consultas inexistentes, datas passadas e horários ocupados, e remarcou com sucesso quando todos os dados eram válidos.
  
----
- 
-# Primeiro teste de interface de usuário
- 
-## Modelagem de Teste de Interface de Usuário - Tabela de Decisão
-Tela
-```
-http://localhost:3000/agendar.html
-```
-Tabela de Decisão - Formulário de Agendamento de Consulta
- 
-| Regra | Médico | Data | Horário | Resultado Esperado |
-|-------|--------|------|---------|-------------------|
-| R1 | Selecionado | Futura | Disponível | Consulta agendada com sucesso |
-| R2 | Não selecionado | — | — | Campo obrigatório bloqueado pelo navegador |
-| R3 | Selecionado | Passada | — | Não é possível agendar em datas passadas |
- 
----
-### Casos de Teste Derivados da Tabela de Decisão
- 
-**CT01 - Validação da Regra R1**
- 
+# Teste de interface 
+
+## Interface
+
+http://localhost:5501/frontend/dashboard.html
+http://localhost:5501/frontend/consultas.html
+
+## Tabela de Decisão
+
+| Condição / Regra | CT05 | CT06 |
+|---|---|---|
+| R1 — Token válido no localStorage | Sim | Sim |
+| R2 — Tela Dashboard acessada | Sim | Não |
+| R3 — Tela Consultas acessada | Não | Sim |
+| Resultado esperado | Dashboard carregado | Consultas carregada |
+
+## Casos de Teste Derivados da Tabela de Decisão
+
+*CT05 — Validação da Regra*
+
 | Campo | Valor |
-|-------|-------|
-| Médico | Dr. Carlos Oliveira |
-| Data | 2027-02-15 |
-| Horário | 09:00 |
-| Motivo | Consulta de rotina |
- 
-**Resultado esperado**
-```
-Consulta agendada com sucesso!
-```
----
- 
-**CT02 - Validação da Regra R2**
- 
+|---|---|
+| lc_token | token_teste |
+| lc_usuario | {"nome":"Pedro"} |
+| Tela acessada | dashboard.html |
+
+*Resultado esperado:*
+
+
+Dashboard carregado exibindo: "Bem-vindo", "Agendar Consulta", "Minhas Consultas", "Meus Medicamentos" e elemento nomeUsuario visível.
+
+
+*CT06 — Validação da Regra*
+
 | Campo | Valor |
-|-------|-------|
-| Médico | (não selecionado) |
-| Data | 2027-02-15 |
-| Horário | 09:00 |
-| Motivo | Consulta de rotina |
- 
-**Resultado esperado**
-```
-Campo obrigatório bloqueado pelo navegador
-```
----
- 
-**CT03 - Validação da Regra R3**
- 
-| Campo | Valor |
-|-------|-------|
-| Médico | Dr. Carlos Oliveira |
-| Data | 2019-05-10 |
-| Horário | 09:00 |
-| Motivo | Consulta de rotina |
- 
-**Resultado esperado**
-```
-Não é possível agendar consultas em datas passadas.
-```
----
- 
+|---|---|
+| lc_token | token_teste |
+| lc_usuario | {"nome":"Pedro"} |
+| Tela acessada | consultas.html |
+
+*Resultado esperado:*
+
+
+Tela de consultas carregada exibindo: "Histórico e Agendamentos", "Nova Consulta", tabela tabelaConsultas, botões btnAnterior e btnProximo visíveis.
+
+
 ## Implementação — Robot Framework com SeleniumLibrary
- 
-Suite de Teste — `agendar.robot`
- 
-```robot
+
+*Suite de Teste — ui_tests.robot*
+
+robot
 *** Settings ***
 Library    SeleniumLibrary
- 
+
 *** Variables ***
-${URL_LOGIN}            http://localhost:3000/index.html
-${URL_AGENDAR}          http://localhost:3000/agendar.html
-${BROWSER}              chrome
- 
-${INPUT_EMAIL_LOGIN}    id=email
-${INPUT_SENHA_LOGIN}    id=senha
-${BOTAO_LOGIN}          css=#formLogin button[type="submit"]
- 
-${SELECT_MEDICO}        id=medico
-${INPUT_DATA}           id=data
-${SELECT_HORARIO}       id=horario
-${INPUT_MOTIVO}         id=motivo
-${BOTAO_AGENDAR}        css=button[type="submit"]
-${MENSAGEM}             id=mensagem
- 
+${URL}        http://localhost:5501/frontend
+${BROWSER}    chrome
+
 *** Keywords ***
-Fazer Login
-    Open Browser    ${URL_LOGIN}    ${BROWSER}
+Realizar Login Fake
+    Execute Javascript    localStorage.setItem('lc_token','token_teste')
+    Execute Javascript    localStorage.setItem('lc_usuario','{"nome":"Pedro"}')
+
+Abrir Sistema Logado
+    Open Browser    ${URL}/index.html    ${BROWSER}
     Maximize Browser Window
     Sleep    2s
-    Input Text        ${INPUT_EMAIL_LOGIN}    lucas.adulto@email.com
-    Input Password    ${INPUT_SENHA_LOGIN}    senha123
-    Click Button      ${BOTAO_LOGIN}
-    Sleep    2s
-    Go To    ${URL_AGENDAR}
-    Sleep    2s
- 
+    Realizar Login Fake
+    Sleep    1s
+
 *** Test Cases ***
-CT01 - Deve agendar consulta com dados válidos
-    [Documentation]    Regra R1: Todos os campos válidos — consulta agendada com sucesso
-    Fazer Login
-    Select From List By Label    ${SELECT_MEDICO}    Dr. Carlos Oliveira
-    Input Text    ${INPUT_DATA}    2027-02-15
-    Sleep    1s
-    Select From List By Label    ${SELECT_HORARIO}    09:00
-    Input Text    ${INPUT_MOTIVO}    Consulta de rotina
-    Sleep    1s
-    Click Button    ${BOTAO_AGENDAR}
+CTUI05 - Validar Dashboard
+    [Documentation]    Verifica se o dashboard é carregado corretamente após autenticação.
+    Abrir Sistema Logado
+    Go To    http://localhost:5501/frontend/dashboard.html
     Sleep    2s
-    Wait Until Element Is Visible    ${MENSAGEM}    timeout=5s
-    Element Text Should Be    ${MENSAGEM}    Consulta agendada com sucesso!
-    [Teardown]    Close Browser
- 
-CT02 - Deve bloquear envio sem médico selecionado
-    [Documentation]    Regra R2: Médico não selecionado — campo obrigatório bloqueado pelo navegador
-    Fazer Login
-    Input Text    ${INPUT_DATA}    2027-02-15
-    Input Text    ${INPUT_MOTIVO}    Consulta de rotina
-    Sleep    1s
-    Click Button    ${BOTAO_AGENDAR}
+    Wait Until Page Contains    Bem-vindo
+    Wait Until Page Contains    Agendar Consulta
+    Wait Until Page Contains    Minhas Consultas
+    Wait Until Page Contains    Meus Medicamentos
+    Element Should Be Visible    id=nomeUsuario
+    Close Browser
+
+CTUI06 - Validar Tela Consultas
+    [Documentation]    Verifica se a tela de consultas é carregada corretamente.
+    Abrir Sistema Logado
+    Go To    http://localhost:5501/frontend/consultas.html
     Sleep    2s
-    Element Should Be Visible    ${SELECT_MEDICO}
-    [Teardown]    Close Browser
- 
-CT03 - Deve validar data no passado
-    [Documentation]    Regra R3: Data anterior à data atual — não é possível agendar
-    Fazer Login
-    Select From List By Label    ${SELECT_MEDICO}    Dr. Carlos Oliveira
-    Input Text    ${INPUT_DATA}    2019-05-10
-    Sleep    1s
-    Select From List By Label    ${SELECT_HORARIO}    09:00
-    Input Text    ${INPUT_MOTIVO}    Consulta de rotina
-    Sleep    1s
-    Click Button    ${BOTAO_AGENDAR}
-    Sleep    2s
-    Wait Until Element Is Visible    ${MENSAGEM}    timeout=5s
-    Element Text Should Be    ${MENSAGEM}    Não é possível agendar consultas em datas passadas.
-    [Teardown]    Close Browser
-```
- 
-Execução dos testes
-```bash
-robot agendar.robot
-```
- 
-## Relatório de Execução de Testes - Interface de Agendamento
-**Tela testada**
-```
-http://localhost:3000/agendar.html
-```
- 
-**Ambiente de testes**
-- Ferramenta: Robot Framework
-- Biblioteca: SeleniumLibrary
-- Navegador: Google Chrome
-- Ambiente: Local (localhost)
-- Base URL: http://localhost:3000
-- Data de execução: 11/06/2026
-**Casos de Teste e Evidências**
- 
-**CT01 - Agendamento com dados válidos**
- 
-Resultado esperado: Consulta agendada com sucesso!
- 
-Resultado obtido: Consulta agendada com sucesso!
- 
-Status: Aprovado
- 
-**CT02 - Médico não selecionado**
- 
-Resultado esperado: Campo obrigatório bloqueado pelo navegador
- 
-Resultado obtido: Campo obrigatório bloqueado pelo navegador
- 
-Status: Aprovado
- 
-**CT03 - Data no passado**
- 
-Resultado esperado: Não é possível agendar consultas em datas passadas.
- 
-Resultado obtido: Não é possível agendar consultas em datas passadas.
- 
-Status: Aprovado
- 
-**Arquivos de Evidência da Execução**
- 
+    Wait Until Page Contains    Histórico e Agendamentos
+    Wait Until Page Contains    Nova Consulta
+    Element Should Be Visible    id=tabelaConsultas
+    Element Should Be Visible    id=btnAnterior
+    Element Should Be Visible    id=btnProximo
+    Close Browser
+
+
+*Comando de execução utilizado*
+
+bash
+python -m robot ui_tests.robot
+
+
+## Resultados da Execução
+
+*Ambiente de Testes*
+
+| Item | Valoor |
+|---|---|
+| Ferramenta | Robot Framework |
+| Biblioteca | SeleniumLibrary |
+| Navegador | Google Chrome |
+| Ambiente | Localhost |
+| URL | http://localhost:5501/frontend/ |
+| Data de execução | 12/06/2026 |
+
+*Evidências dos Casos de Teste*
+
+| Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
+|---|---|---|---|
+| CT05 — Validar Dashboard | Dashboard carregado com textos e elemento nomeUsuario visível | Dashboard carregado com textos e elemento nomeUsuario visível | Aprovado |
+| CT06 — Validar Tela Consultas | Tela carregada com tabela e botões de paginação visíveis | Tela carregada com tabela e botões de paginação visíveis | Aprovado |
+
+## Arquivos de Evidência da Execução
+
 Os arquivos abaixo foram gerados automaticamente pelo Robot Framework após a execução da suíte de testes:
- 
+
 | Arquivo | Descrição | Link |
-|---------|-----------|------|
- 
-## Resumo dos resultados
- 
+|---|---|---|
+| report.html | Resumo executivo da execução dos testes | report.html |
+| log.html | Log detalhado da execução dos testes | log.html |
+| output.xml | Resultado bruto da execução dos testes | output.xml |
+
+## Resumo dos Resultados
+
 | Total de testes | Aprovados | Reprovados |
-|-----------------|-----------|------------|
-| 3 | 3 | 0 |
- 
+|---|---|---|
+| 2 | 2 | 0 |
+
 ## Conclusão
- 
-Os testes automatizados executados com Robot Framework e SeleniumLibrary apresentaram conformidade com o comportamento esperado da tela de agendamento. O sistema agendou corretamente com dados válidos e rejeitou agendamentos com médico ausente e datas passadas.
- 
----
- 
-# Segundo teste de interface de usuário
- 
-## Modelagem de Teste de Interface de Usuário - Tabela de Decisão
-Tela
-```
-http://localhost:3000/medicamentos.html
-```
-Tabela de Decisão - Formulário de Cadastro de Medicamento
- 
-| Regra | Nome | Horário | Dias | Resultado Esperado |
-|-------|------|---------|------|--------------------|
-| R1 | Preenchido | Preenchido | Pelo menos 1 | Medicamento cadastrado! |
-| R2 | Vazio | — | — | Campo obrigatório bloqueado pelo navegador |
-| R3 | Preenchido | Preenchido | Nenhum | Nome, horário e pelo menos um dia são obrigatórios |
- 
----
-### Casos de Teste Derivados da Tabela de Decisão
- 
-**CT01 - Validação da Regra R1**
- 
-| Campo | Valor |
-|-------|-------|
-| Nome | Ibuprofeno |
-| Horário | 12:00 |
-| Dias | Terça-feira |
- 
-**Resultado esperado**
-```
-Medicamento cadastrado!
-```
----
- 
-**CT02 - Validação da Regra R2**
- 
-| Campo | Valor |
-|-------|-------|
-| Nome | (vazio) |
-| Horário | 12:00 |
-| Dias | Terça-feira |
- 
-**Resultado esperado**
-```
-Campo obrigatório bloqueado pelo navegador
-```
----
- 
-**CT03 - Validação da Regra R3**
- 
-| Campo | Valor |
-|-------|-------|
-| Nome | Ibuprofeno |
-| Horário | 12:00 |
-| Dias | (nenhum selecionado) |
- 
-**Resultado esperado**
-```
-Nome, horário e pelo menos um dia são obrigatórios.
-```
----
- 
-## Implementação — Robot Framework com SeleniumLibrary
- 
-Suite de Teste — `medicamentos.robot`
- 
-```robot
-*** Settings ***
-Library    SeleniumLibrary
- 
-*** Variables ***
-${URL_LOGIN}            http://localhost:3000/index.html
-${URL_MEDICAMENTOS}     http://localhost:3000/medicamentos.html
-${BROWSER}              chrome
- 
-${INPUT_EMAIL_LOGIN}    id=email
-${INPUT_SENHA_LOGIN}    id=senha
-${BOTAO_LOGIN}          css=#formLogin button[type="submit"]
- 
-${INPUT_NOME}           id=nome
-${INPUT_HORARIO}        id=horario
-${CHECKBOX_TER}         id=ter
-${BOTAO_ADICIONAR}      css=button[type="submit"]
-${MENSAGEM}             id=mensagem
- 
-*** Keywords ***
-Fazer Login
-    Open Browser    ${URL_LOGIN}    ${BROWSER}
-    Maximize Browser Window
-    Sleep    2s
-    Input Text        ${INPUT_EMAIL_LOGIN}    lucas.adulto@email.com
-    Input Password    ${INPUT_SENHA_LOGIN}    senha123
-    Click Button      ${BOTAO_LOGIN}
-    Sleep    2s
-    Go To    ${URL_MEDICAMENTOS}
-    Sleep    2s
- 
-*** Test Cases ***
-CT01 - Deve cadastrar medicamento com dados válidos
-    [Documentation]    Regra R1: Todos os campos válidos — medicamento cadastrado com sucesso
-    Fazer Login
-    Input Text    ${INPUT_NOME}       Ibuprofeno
-    Input Text    ${INPUT_HORARIO}    12:00
-    Select Checkbox    ${CHECKBOX_TER}
-    Sleep    1s
-    Click Button    ${BOTAO_ADICIONAR}
-    Sleep    2s
-    Wait Until Element Is Visible    ${MENSAGEM}    timeout=5s
-    Element Text Should Be    ${MENSAGEM}    Medicamento cadastrado!
-    [Teardown]    Close Browser
- 
-CT02 - Deve bloquear envio com nome vazio
-    [Documentation]    Regra R2: Nome vazio — campo obrigatório bloqueado pelo navegador
-    Fazer Login
-    Input Text    ${INPUT_HORARIO}    12:00
-    Select Checkbox    ${CHECKBOX_TER}
-    Sleep    1s
-    Click Button    ${BOTAO_ADICIONAR}
-    Sleep    2s
-    Element Should Be Visible    ${INPUT_NOME}
-    [Teardown]    Close Browser
- 
-CT03 - Deve validar dias não selecionados
-    [Documentation]    Regra R3: Nenhum dia selecionado — exibe mensagem de erro
-    Fazer Login
-    Input Text    ${INPUT_NOME}       Ibuprofeno
-    Input Text    ${INPUT_HORARIO}    12:00
-    Sleep    1s
-    Click Button    ${BOTAO_ADICIONAR}
-    Sleep    2s
-    Wait Until Element Is Visible    ${MENSAGEM}    timeout=5s
-    Element Text Should Be    ${MENSAGEM}    Nome, horário e pelo menos um dia são obrigatórios.
-    [Teardown]    Close Browser
-```
- 
-Execução dos testes
-```bash
-robot medicamentos.robot
-```
- 
-## Relatório de Execução de Testes - Interface de Medicamentos
-**Tela testada**
-```
-http://localhost:3000/medicamentos.html
-```
- 
-**Ambiente de testes**
-- Ferramenta: Robot Framework
-- Biblioteca: SeleniumLibrary
-- Navegador: Google Chrome
-- Ambiente: Local (localhost)
-- Base URL: http://localhost:3000
-- Data de execução: 11/06/2026
-**Casos de Teste e Evidências**
- 
-**CT01 - Cadastro com dados válidos**
- 
-Resultado esperado: Medicamento cadastrado!
- 
-Resultado obtido: Medicamento cadastrado!
- 
-Status: Aprovado
- 
-**CT02 - Nome vazio**
- 
-Resultado esperado: Campo obrigatório bloqueado pelo navegador
- 
-Resultado obtido: Campo obrigatório bloqueado pelo navegador
- 
-Status: Aprovado
- 
-**CT03 - Dias não selecionados**
- 
-Resultado esperado: Nome, horário e pelo menos um dia são obrigatórios.
- 
-Resultado obtido: Nome, horário e pelo menos um dia são obrigatórios.
- 
-Status: Aprovado
- 
-**Arquivos de Evidência da Execução**
- 
-Os arquivos abaixo foram gerados automaticamente pelo Robot Framework após a execução da suíte de testes:
- 
-| Arquivo | Descrição | Link |
-|---------|-----------|------|
- 
-## Resumo dos resultados
- 
-| Total de testes | Aprovados | Reprovados |
-|-----------------|-----------|------------|
-| 3 | 3 | 0 |
- 
-## Conclusão
- 
-Os testes automatizados executados com Robot Framework e SeleniumLibrary apresentaram conformidade com o comportamento esperado da tela de medicamentos. O sistema cadastrou corretamente com dados válidos e rejeitou o cadastro com nome vazio e sem dias selecionados.
+
+Os testes automatizados executados utilizando Robot Framework e SeleniumLibrary apresentaram conformidade com o comportamento esperado das telas de Dashboard e Consultas, sem divergências entre os resultados esperados e os resultados obtidos.
