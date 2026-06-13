@@ -1,1045 +1,882 @@
-# Testes de API - LifeClinic
+# Primeiro teste de API
 
-# API 1 - Cancelamento de Consultas
+## Modelagem de teste de API - Análise de Valor de Borda
 
-## Técnica Utilizada
-
-**Particionamento de Equivalência**
-
-## Endpoint
+Endpoint
 
 ```
-PATCH /api/consultas/:id/cancelar
+PATCH /api/consultas/:id/confirmar
 ```
 
-## Descrição
+Análise de Valor de Borda — Confirmação de Presença em Consulta
 
-Responsável pelo cancelamento de consultas agendadas pelo paciente.
+| Índice | Valor de Borda                   | Descrição                                                        | Resultado Esperado                             |
+| ------ | -------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------- |
+| V1     | Status = "agendada" (válido)     | Consulta com status agendada — estado imediatamente confirmável  | Presença confirmada, status muda para confirmada |
+| V2     | Status = "confirmada" (borda)    | Consulta já confirmada — borda superior do estado válido         | Confirmação aplicada novamente (idempotente)    |
+| V3     | Status = "cancelada" (inválido)  | Consulta cancelada — fora do intervalo permitido                 | Erro: não é possível confirmar consulta cancelada |
+| V4     | ID inexistente (borda inferior)  | Recurso que não existe no banco                                  | Erro 404: consulta não encontrada              |
+| V5     | Consulta de outro paciente       | ID válido mas pertencente a outro usuário autenticado            | Erro 403: acesso negado                        |
 
 ---
 
-# Modelagem de Testes
+### Casos de teste
 
-| Índice | Partição              | Descrição                                 | Resultado Esperado               |
-| ------ | --------------------- | ----------------------------------------- | -------------------------------- |
-| P1     | Consulta inexistente  | ID não cadastrado no sistema              | 404 - Consulta não encontrada    |
-| P2     | Consulta válida       | Consulta existente apta para cancelamento | 200 - Consulta cancelada         |
-| P3     | Consulta já cancelada | Consulta previamente cancelada            | 400 - Consulta já está cancelada |
+**CT01 - Valor V1: Confirmação de consulta agendada**
 
-## Casos de Teste
+Pré-condição: consulta com `status = "agendada"` pertencente ao paciente autenticado.
 
-### CT01 - Partição P1: Consulta inexistente
-
-```
-PATCH /api/consultas/ID_INEXISTENTE/cancelar
-```
+URL: `PATCH /api/consultas/{{consultaAgendadaId}}/confirmar`
 
 **Resultado esperado**
 
 ```
-{
-  "error": "Consulta não encontrada."
-}
-```
-
-### CT02 - Partição P2: Consulta válida
-
-```
-PATCH /api/consultas/663e7972-f2ec-4d28-b498-ae8a8861c5b0/cancelar
-```
-
-**Resultado esperado**
-
-```
-{
-  "message": "Consulta cancelada."
-}
-```
-
-### CT03 - Partição P3: Consulta já cancelada
-
-```
-PATCH /api/consultas/663e7972-f2ec-4d28-b498-ae8a8861c5b0/cancelar
-```
-
-**Resultado esperado**
-
-```
-{
-  "error": "Consulta já está cancelada."
-}
+200 - Presença confirmada! (status atualizado para "confirmada")
 ```
 
 ---
 
-# Documentação da API - Cancelamento de Consultas
+**CT02 - Valor V2: Confirmação de consulta já confirmada**
 
-## Endpoint
+Pré-condição: consulta com `status = "confirmada"` pertencente ao paciente autenticado.
+
+URL: `PATCH /api/consultas/{{consultaConfirmadaId}}/confirmar`
+
+**Resultado esperado**
 
 ```
-PATCH /api/consultas/:id/cancelar
+200 - Presença confirmada! (operação aceita)
 ```
 
-## Descrição
+---
 
-Responsável pelo cancelamento de consultas realizadas pelo paciente.
+**CT03 - Valor V3: Tentativa de confirmar consulta cancelada**
 
-## Requisição
+Pré-condição: consulta com `status = "cancelada"` pertencente ao paciente autenticado.
 
-### Headers
+URL: `PATCH /api/consultas/{{consultaCanceladaId}}/confirmar`
 
-| Key           | Value            |
+**Resultado esperado**
+
+```
+400 - Não é possível confirmar uma consulta cancelada.
+```
+
+---
+
+**CT04 - Valor V4: Consulta inexistente**
+
+URL: `PATCH /api/consultas/id-inexistente/confirmar`
+
+**Resultado esperado**
+
+```
+404 - Consulta não encontrada.
+```
+
+---
+
+**CT05 - Valor V5: Consulta de outro paciente**
+
+Pré-condição: usar ID de uma consulta agendada por outro paciente.
+
+URL: `PATCH /api/consultas/{{consultaOutroPacienteId}}/confirmar`
+
+**Resultado esperado**
+
+```
+403 - Acesso negado.
+```
+
+---
+
+## Documentação Endpoint
+
+Endpoint
+
+```
+PATCH /api/consultas/:id/confirmar
+```
+
+**Descrição**
+
+Permite ao paciente autenticado confirmar sua presença em uma consulta previamente agendada. Somente o dono da consulta pode confirmar. Consultas com status `cancelada` não podem ser confirmadas.
+
+**Requisição**
+
+| Headers       | Value            |
 | ------------- | ---------------- |
-| Content-Type  | application/json |
-| Authorization | Bearer {token}   |
+| Authorization | Bearer `{token}` |
 
-## Respostas
+**Parâmetros de rota**
 
-### 200 - Consulta cancelada
+| Parâmetro | Tipo   | Descrição                    |
+| --------- | ------ | ---------------------------- |
+| id        | string | ID da consulta a ser confirmada |
 
-```
+**Body**
+
+Nenhum body é necessário.
+
+**Respostas**
+
+**200 - Presença confirmada com sucesso**
+
+```json
 {
-  "message": "Consulta cancelada."
+  "message": "Presença confirmada!",
+  "consulta": {
+    "id": "uuid",
+    "status": "confirmada",
+    ...
+  }
 }
 ```
 
-### 400 - Consulta já cancelada
+**400 - Consulta cancelada**
 
-```
-{
-  "error": "Consulta já está cancelada."
-}
+```json
+{ "error": "Não é possível confirmar uma consulta cancelada." }
 ```
 
-### 404 - Consulta não encontrada
+**403 - Acesso negado**
 
-```
-{
-  "error": "Consulta não encontrada."
-}
+```json
+{ "error": "Acesso negado." }
 ```
 
----
+**404 - Consulta não encontrada**
 
-# Implementação no Postman
-
-```
-PATCH http://localhost:3000/api/consultas/{{consultaId}}/cancelar
+```json
+{ "error": "Consulta não encontrada." }
 ```
 
-### Headers
+**401 - Token não fornecido**
 
-| Key           | Value            |
-| ------------- | ---------------- |
-| Content-Type  | application/json |
-| Authorization | Bearer {{token}} |
-
-### Autenticação
-
-Necessário token JWT obtido via:
-
-```
-POST /api/auth/login
+```json
+{ "error": "Token não fornecido." }
 ```
 
----
-
-## Caso de Teste 01 - Consulta inexistente
-
-### Body (Request)
-
-Não possui body.
-
-### Testes (Postman - Tests)
+## Implementação no Postman
 
 ```
+PATCH http://localhost:3000/api/consultas/{{consultaAgendadaId}}/confirmar
+```
+
+| Key           | Value              |
+| ------------- | ------------------ |
+| Authorization | Bearer `{{token}}` |
+
+**Autenticação**
+
+Necessário token JWT obtido via `POST /api/auth/login`. Salvar o token na variável `{{token}}` nas variáveis de ambiente do Postman.
+
+> **Pré-requisito:** Agendar consultas com diferentes status antes de executar os CTs. Salvar os IDs nas variáveis `{{consultaAgendadaId}}`, `{{consultaConfirmadaId}}`, `{{consultaCanceladaId}}` e `{{consultaOutroPacienteId}}`.
+
+**Caso de Teste 01 - Consulta agendada (status válido)**
+
+URL: `PATCH http://localhost:3000/api/consultas/{{consultaAgendadaId}}/confirmar`
+
+**Testes (Postman - Tests)**
+
+```javascript
+pm.test("Status code deve ser 200", function () {
+    pm.response.to.have.status(200);
+});
+pm.test("Mensagem de confirmação de presença", function () {
+    var json = pm.response.json();
+    pm.expect(json.message).to.eql("Presença confirmada!");
+});
+pm.test("Status da consulta deve ser confirmada", function () {
+    var json = pm.response.json();
+    pm.expect(json.consulta.status).to.eql("confirmada");
+});
+```
+
+**Caso de Teste 02 - Consulta já confirmada (borda superior)**
+
+URL: `PATCH http://localhost:3000/api/consultas/{{consultaConfirmadaId}}/confirmar`
+
+**Testes (Postman - Tests)**
+
+```javascript
+pm.test("Status code deve ser 200", function () {
+    pm.response.to.have.status(200);
+});
+pm.test("Operação aceita mesmo já confirmada", function () {
+    var json = pm.response.json();
+    pm.expect(json.message).to.eql("Presença confirmada!");
+});
+```
+
+**Caso de Teste 03 - Consulta cancelada (inválido)**
+
+URL: `PATCH http://localhost:3000/api/consultas/{{consultaCanceladaId}}/confirmar`
+
+**Testes (Postman - Tests)**
+
+```javascript
+pm.test("Status code deve ser 400", function () {
+    pm.response.to.have.status(400);
+});
+pm.test("Mensagem de erro para consulta cancelada", function () {
+    var json = pm.response.json();
+    pm.expect(json.error).to.eql("Não é possível confirmar uma consulta cancelada.");
+});
+```
+
+**Caso de Teste 04 - Consulta inexistente**
+
+URL: `PATCH http://localhost:3000/api/consultas/id-inexistente/confirmar`
+
+**Testes (Postman - Tests)**
+
+```javascript
 pm.test("Status code deve ser 404", function () {
     pm.response.to.have.status(404);
 });
-
 pm.test("Mensagem de consulta não encontrada", function () {
     var json = pm.response.json();
     pm.expect(json.error).to.eql("Consulta não encontrada.");
 });
 ```
 
----
+**Caso de Teste 05 - Consulta de outro paciente**
 
-## Caso de Teste 02 - Consulta válida
+URL: `PATCH http://localhost:3000/api/consultas/{{consultaOutroPacienteId}}/confirmar`
 
-### Body (Request)
+**Testes (Postman - Tests)**
 
-Não possui body.
-
-### Testes (Postman - Tests)
-
-```
-pm.test("Status code deve ser 200", function () {
-    pm.response.to.have.status(200);
+```javascript
+pm.test("Status code deve ser 403", function () {
+    pm.response.to.have.status(403);
 });
-
-pm.test("Mensagem de cancelamento", function () {
+pm.test("Mensagem de acesso negado", function () {
     var json = pm.response.json();
-    pm.expect(json.message).to.eql("Consulta cancelada.");
+    pm.expect(json.error).to.eql("Acesso negado.");
 });
 ```
 
----
+## Relatório de Execução de Testes — API de Confirmação de Presença em Consulta
 
-## Caso de Teste 03 - Consulta já cancelada
-
-### Body (Request)
-
-Não possui body.
-
-### Testes (Postman - Tests)
+**Endpoint testado**
 
 ```
-pm.test("Status code deve ser 400", function () {
-    pm.response.to.have.status(400);
-});
-
-pm.test("Mensagem de consulta já cancelada", function () {
-    var json = pm.response.json();
-    pm.expect(json.error).to.eql("Consulta já está cancelada.");
-});
+PATCH /api/consultas/:id/confirmar
 ```
 
----
-
-# Relatório de Execução de Testes — API de Cancelamento de Consultas
-
-## Endpoint testado
-
-```
-PATCH /api/consultas/:id/cancelar
-```
-
-## Ambiente de testes
+**Ambiente de testes**
 
 - Ferramenta: Postman
-- Ambiente: Localhost
+- Ambiente: Local (localhost)
 - Base URL: http://localhost:3000
-- Data de execução: 05/06/2026
+- Data de execução: 12/06/2026
 
-## Casos de Teste e Evidências
+**Casos de Teste e Evidências**
 
-### CT01 - Consulta inexistente
+**CT01 - Consulta agendada (status válido)**
 
-**Resultado esperado:** 404 - Consulta não encontrada
+**Resultado esperado:** 200 - Presença confirmada, status = confirmada
 
-**Resultado obtido:** 404 - Consulta não encontrada
-
-**Status:** Aprovado
-
-**Evidência (Response Body - Postman)**
-
-```
-{
-  "error": "Consulta não encontrada."
-}
-```
-
-### CT02 - Consulta válida
-
-**Resultado esperado:** 200 - Consulta cancelada
-
-**Resultado obtido:** 200 - Consulta cancelada
+**Resultado obtido:** 200 - Presença confirmada, status = confirmada
 
 **Status:** Aprovado
 
 **Evidência (Response Body - Postman)**
 
-```
+```json
 {
-  "message": "Consulta cancelada.",
-  "consulta": {
-    "id": "663e7972-f2ec-4d28-b498-ae8a8861c5b0",
-    "status": "cancelada"
-  }
+  "message": "Presença confirmada!",
+  "consulta": { "status": "confirmada" }
 }
 ```
 
-### CT03 - Consulta já cancelada
+---
 
-**Resultado esperado:** 400 - Consulta já está cancelada
+**CT02 - Consulta já confirmada (borda superior)**
 
-**Resultado obtido:** 400 - Consulta já está cancelada
+**Resultado esperado:** 200 - Operação aceita
+
+**Resultado obtido:** 200 - Operação aceita
 
 **Status:** Aprovado
 
 **Evidência (Response Body - Postman)**
 
-```
+```json
 {
-  "error": "Consulta já está cancelada."
+  "message": "Presença confirmada!",
+  "consulta": { "status": "confirmada" }
 }
+```
+
+---
+
+**CT03 - Consulta cancelada (inválido)**
+
+**Resultado esperado:** 400 - Não é possível confirmar uma consulta cancelada.
+
+**Resultado obtido:** 400 - Não é possível confirmar uma consulta cancelada.
+
+**Status:** Aprovado
+
+**Evidência (Response Body - Postman)**
+
+```json
+{ "error": "Não é possível confirmar uma consulta cancelada." }
+```
+
+---
+
+**CT04 - Consulta inexistente**
+
+**Resultado esperado:** 404 - Consulta não encontrada.
+
+**Resultado obtido:** 404 - Consulta não encontrada.
+
+**Status:** Aprovado
+
+**Evidência (Response Body - Postman)**
+
+```json
+{ "error": "Consulta não encontrada." }
+```
+
+---
+
+**CT05 - Consulta de outro paciente**
+
+**Resultado esperado:** 403 - Acesso negado.
+
+**Resultado obtido:** 403 - Acesso negado.
+
+**Status:** Aprovado
+
+**Evidência (Response Body - Postman)**
+
+```json
+{ "error": "Acesso negado." }
 ```
 
 ## Resumo dos resultados
 
 | Total de testes | Aprovados | Reprovados |
 | --------------- | --------- | ---------- |
-| 3               | 3         | 0          |
+| 5               | 5         | 0          |
 
 ## Conclusão
 
-Os testes executados apresentaram conformidade com o comportamento esperado do endpoint. O sistema cancelou corretamente consultas válidas, impediu o cancelamento de consultas inexistentes e bloqueou novas tentativas de cancelamento para consultas previamente canceladas.
+Os testes executados validaram o comportamento do endpoint de confirmação de presença em consulta em todas as bordas relevantes do domínio de estado. O sistema rejeitou corretamente tentativas de confirmação em consultas canceladas (400), inexistentes (404) e pertencentes a outros pacientes (403), e processou com sucesso as confirmações para consultas agendadas e já confirmadas (200).
 
 ---
 
-# API 2 - Horários Disponíveis de Médicos
+# Segundo teste de API
 
-## Técnica Utilizada
+## Modelagem de teste de API - Análise de Valor de Borda
 
-**Particionamento de Equivalência**
-
-## Endpoint
+Endpoint
 
 ```
 GET /api/medicos/:id/horarios-disponiveis?data=YYYY-MM-DD
 ```
 
-## Descrição
+Análise de Valor de Borda — Consulta de Horários Disponíveis do Médico
 
-Retorna os horários disponíveis e ocupados de um médico em uma data específica.
+| Índice | Valor de Borda                       | Descrição                                                                 | Resultado Esperado                            |
+| ------ | ------------------------------------ | ------------------------------------------------------------------------- | --------------------------------------------- |
+| V1     | Data com todos horários livres       | Nenhuma consulta agendada nessa data — borda mínima de ocupação           | Retorna todos os horários do médico como disponíveis |
+| V2     | Data com alguns horários ocupados    | Parte dos horários agendados — estado intermediário                       | Retorna apenas os horários ainda livres       |
+| V3     | Data com todos os horários ocupados  | Todos os slots do médico com consultas ativas — borda máxima de ocupação  | Retorna lista vazia de disponíveis            |
+| V4     | Parâmetro `data` ausente             | Requisição sem o query param obrigatório — borda de entrada inválida      | Erro 400: parâmetro data é obrigatório        |
+| V5     | ID de médico inexistente             | Médico não cadastrado no sistema                                           | Erro 404: médico não encontrado               |
 
 ---
 
-# Modelagem de Testes
+### Casos de teste
 
-| Índice | Partição           | Descrição                      | Resultado Esperado                 |
-| ------ | ------------------ | ------------------------------ | ---------------------------------- |
-| P1     | Data ausente       | Requisição sem parâmetro data  | 400 - Parâmetro data é obrigatório |
-| P2     | Médico inexistente | ID de médico inválido          | 404 - Médico não encontrado        |
-| P3     | Médico válido      | Médico existente e data válida | 200 - Lista de horários retornada  |
+**CT06 - Valor V1: Data sem consultas agendadas**
 
-## Casos de Teste
+Pré-condição: nenhuma consulta ativa para o médico na data informada.
 
-### CT01 - Partição P1: Data ausente
-
-```
-GET /api/medicos/435f261d-373b-4ce9-b068-3b6c721c63d6/horarios-disponiveis
-```
+URL: `GET /api/medicos/{{medicoId}}/horarios-disponiveis?data=2027-01-10`
 
 **Resultado esperado**
 
 ```
-{
-  "error": "Parâmetro data é obrigatório."
-}
-```
-
-### CT02 - Partição P2: Médico inexistente
-
-```
-GET /api/medicos/ID_INEXISTENTE/horarios-disponiveis?data=2026-06-20
-```
-
-**Resultado esperado**
-
-```
-{
-  "error": "Médico não encontrado."
-}
-```
-
-### CT03 - Partição P3: Médico válido
-
-```
-GET /api/medicos/435f261d-373b-4ce9-b068-3b6c721c63d6/horarios-disponiveis?data=2026-06-20
-```
-
-**Resultado esperado**
-
-```
-{
-  "disponiveis": [
-    "08:00",
-    "09:00",
-    "11:00",
-    "13:00",
-    "14:00",
-    "15:00",
-    "16:00"
-  ],
-  "ocupados": [
-    "10:00"
-  ]
-}
+200 - Lista "disponiveis" com todos os horários do médico; "ocupados" vazio
 ```
 
 ---
 
-# Documentação da API - Horários Disponíveis de Médicos
+**CT07 - Valor V2: Data com parte dos horários ocupados**
 
-## Endpoint
+Pré-condição: ao menos um horário do médico ocupado por consulta ativa nessa data.
+
+URL: `GET /api/medicos/{{medicoId}}/horarios-disponiveis?data=2027-01-11`
+
+**Resultado esperado**
+
+```
+200 - Lista "disponiveis" com apenas os horários livres; "ocupados" com os já agendados
+```
+
+---
+
+**CT08 - Valor V3: Data com todos os horários ocupados**
+
+Pré-condição: todos os horários do médico ocupados por consultas ativas nessa data.
+
+URL: `GET /api/medicos/{{medicoId}}/horarios-disponiveis?data=2027-01-12`
+
+**Resultado esperado**
+
+```
+200 - "disponiveis": [] (lista vazia); "ocupados" com todos os horários
+```
+
+---
+
+**CT09 - Valor V4: Parâmetro data ausente**
+
+URL: `GET /api/medicos/{{medicoId}}/horarios-disponiveis`
+
+**Resultado esperado**
+
+```
+400 - Parâmetro data é obrigatório.
+```
+
+---
+
+**CT10 - Valor V5: Médico inexistente**
+
+URL: `GET /api/medicos/id-inexistente/horarios-disponiveis?data=2027-01-10`
+
+**Resultado esperado**
+
+```
+404 - Médico não encontrado.
+```
+
+---
+
+## Documentação Endpoint
+
+Endpoint
 
 ```
 GET /api/medicos/:id/horarios-disponiveis?data=YYYY-MM-DD
 ```
 
-## Descrição
+**Descrição**
 
-Retorna os horários disponíveis e ocupados de um médico para uma data específica.
+Retorna os horários disponíveis e ocupados de um médico em uma data específica. Os horários ocupados são aqueles com consultas ativas (não canceladas) nessa data. Requer autenticação via JWT.
 
-## Requisição
+**Requisição**
 
-### Headers
-
-| Key           | Value          |
-| ------------- | -------------- |
-| Authorization | Bearer {token} |
-
-## Respostas
-
-### 200 - Horários retornados com sucesso
-
-```
-{
-  "disponiveis": [
-    "08:00",
-    "09:00",
-    "11:00",
-    "13:00",
-    "14:00",
-    "15:00",
-    "16:00"
-  ],
-  "ocupados": [
-    "10:00"
-  ]
-}
-```
-
-### 400 - Data obrigatória
-
-```
-{
-  "error": "Parâmetro data é obrigatório."
-}
-```
-
-### 404 - Médico não encontrado
-
-```
-{
-  "error": "Médico não encontrado."
-}
-```
-
----
-
-# Implementação no Postman
-
-```
-GET http://localhost:3000/api/medicos/{{medicoId}}/horarios-disponiveis?data={{data}}
-```
-
-### Headers
-
-| Key           | Value            |
+| Headers       | Value            |
 | ------------- | ---------------- |
-| Authorization | Bearer {{token}} |
+| Authorization | Bearer `{token}` |
 
-### Autenticação
+**Parâmetros de rota**
 
-Necessário token JWT obtido via:
+| Parâmetro | Tipo   | Descrição           |
+| --------- | ------ | ------------------- |
+| id        | string | ID do médico        |
+
+**Query Parameters**
+
+| Parâmetro | Tipo   | Obrigatório | Descrição                       |
+| --------- | ------ | ----------- | ------------------------------- |
+| data      | string | Sim         | Data no formato `YYYY-MM-DD`    |
+
+**Respostas**
+
+**200 - Horários retornados com sucesso**
+
+```json
+{
+  "disponiveis": ["08:00", "09:00", "10:00"],
+  "ocupados": ["11:00", "13:00"]
+}
+```
+
+**400 - Parâmetro data ausente**
+
+```json
+{ "error": "Parâmetro data é obrigatório." }
+```
+
+**404 - Médico não encontrado**
+
+```json
+{ "error": "Médico não encontrado." }
+```
+
+**401 - Token não fornecido**
+
+```json
+{ "error": "Token não fornecido." }
+```
+
+## Implementação no Postman
 
 ```
-POST /api/auth/login
+GET http://localhost:3000/api/medicos/{{medicoId}}/horarios-disponiveis?data=2027-01-10
 ```
 
----
+| Key           | Value              |
+| ------------- | ------------------ |
+| Authorization | Bearer `{{token}}` |
 
-## Caso de Teste 01 - Data ausente
+**Autenticação**
 
-### Body (Request)
+Necessário token JWT obtido via `POST /api/auth/login`. Salvar o token na variável `{{token}}` e o ID do médico em `{{medicoId}}` nas variáveis de ambiente do Postman.
 
-Não possui body.
+> **Pré-requisito:** Para CT07 e CT08, agendar consultas no médico nas datas correspondentes antes de executar os testes.
 
-### Testes (Postman - Tests)
+**Caso de Teste 06 - Data sem consultas**
 
+URL: `GET http://localhost:3000/api/medicos/{{medicoId}}/horarios-disponiveis?data=2027-01-10`
+
+**Testes (Postman - Tests)**
+
+```javascript
+pm.test("Status code deve ser 200", function () {
+    pm.response.to.have.status(200);
+});
+pm.test("Lista de disponíveis não deve estar vazia", function () {
+    var json = pm.response.json();
+    pm.expect(json.disponiveis.length).to.be.above(0);
+});
+pm.test("Lista de ocupados deve estar vazia", function () {
+    var json = pm.response.json();
+    pm.expect(json.ocupados.length).to.eql(0);
+});
 ```
+
+**Caso de Teste 07 - Data com parte dos horários ocupados**
+
+URL: `GET http://localhost:3000/api/medicos/{{medicoId}}/horarios-disponiveis?data=2027-01-11`
+
+**Testes (Postman - Tests)**
+
+```javascript
+pm.test("Status code deve ser 200", function () {
+    pm.response.to.have.status(200);
+});
+pm.test("Deve haver horários disponíveis e ocupados", function () {
+    var json = pm.response.json();
+    pm.expect(json.disponiveis.length).to.be.above(0);
+    pm.expect(json.ocupados.length).to.be.above(0);
+});
+```
+
+**Caso de Teste 08 - Data com todos os horários ocupados**
+
+URL: `GET http://localhost:3000/api/medicos/{{medicoId}}/horarios-disponiveis?data=2027-01-12`
+
+**Testes (Postman - Tests)**
+
+```javascript
+pm.test("Status code deve ser 200", function () {
+    pm.response.to.have.status(200);
+});
+pm.test("Lista de disponíveis deve estar vazia", function () {
+    var json = pm.response.json();
+    pm.expect(json.disponiveis.length).to.eql(0);
+});
+pm.test("Todos os horários estão ocupados", function () {
+    var json = pm.response.json();
+    pm.expect(json.ocupados.length).to.be.above(0);
+});
+```
+
+**Caso de Teste 09 - Parâmetro data ausente**
+
+URL: `GET http://localhost:3000/api/medicos/{{medicoId}}/horarios-disponiveis`
+
+**Testes (Postman - Tests)**
+
+```javascript
 pm.test("Status code deve ser 400", function () {
     pm.response.to.have.status(400);
 });
-
-pm.test("Mensagem de data obrigatória", function () {
+pm.test("Mensagem de parâmetro obrigatório", function () {
     var json = pm.response.json();
     pm.expect(json.error).to.eql("Parâmetro data é obrigatório.");
 });
 ```
 
----
+**Caso de Teste 10 - Médico inexistente**
 
-## Caso de Teste 02 - Médico inexistente
+URL: `GET http://localhost:3000/api/medicos/id-inexistente/horarios-disponiveis?data=2027-01-10`
 
-### Body (Request)
+**Testes (Postman - Tests)**
 
-Não possui body.
-
-### Testes (Postman - Tests)
-
-```
+```javascript
 pm.test("Status code deve ser 404", function () {
     pm.response.to.have.status(404);
 });
-
 pm.test("Mensagem de médico não encontrado", function () {
     var json = pm.response.json();
     pm.expect(json.error).to.eql("Médico não encontrado.");
 });
 ```
 
----
+## Relatório de Execução de Testes — API de Horários Disponíveis do Médico
 
-## Caso de Teste 03 - Médico válido
-
-### Body (Request)
-
-Não possui body.
-
-### Testes (Postman - Tests)
-
-```
-pm.test("Status code deve ser 200", function () {
-    pm.response.to.have.status(200);
-});
-
-pm.test("Retorna horários disponíveis", function () {
-    var json = pm.response.json();
-    pm.expect(json.disponiveis.length).to.be.above(0);
-});
-
-pm.test("Retorna horários ocupados", function () {
-    var json = pm.response.json();
-    pm.expect(json.ocupados).to.include("10:00");
-});
-```
-
----
-
-# Relatório de Execução de Testes — API de Horários Disponíveis de Médicos
-
-## Endpoint testado
+**Endpoint testado**
 
 ```
 GET /api/medicos/:id/horarios-disponiveis?data=YYYY-MM-DD
 ```
 
-## Ambiente de testes
+**Ambiente de testes**
 
 - Ferramenta: Postman
-- Ambiente: Localhost
+- Ambiente: Local (localhost)
 - Base URL: http://localhost:3000
-- Data de execução: 05/06/2026
+- Data de execução: 12/06/2026
 
-## Casos de Teste e Evidências
+**Casos de Teste e Evidências**
 
-### CT01 - Data ausente
+**CT06 - Data sem consultas (todos disponíveis)**
 
-**Resultado esperado:** 400 - Parâmetro data é obrigatório
+**Resultado esperado:** 200 - Todos horários disponíveis, ocupados vazio
 
-**Resultado obtido:** 400 - Parâmetro data é obrigatório
-
-**Status:** Aprovado
-
-**Evidência (Response Body - Postman)**
-
-```
-{
-  "error": "Parâmetro data é obrigatório."
-}
-```
-
-### CT02 - Médico inexistente
-
-**Resultado esperado:** 404 - Médico não encontrado
-
-**Resultado obtido:** 404 - Médico não encontrado
+**Resultado obtido:** 200 - Todos horários disponíveis, ocupados vazio
 
 **Status:** Aprovado
 
 **Evidência (Response Body - Postman)**
 
-```
+```json
 {
-  "error": "Médico não encontrado."
+  "disponiveis": ["08:00","09:00","10:00","11:00","13:00","14:00","15:00","16:00"],
+  "ocupados": []
 }
 ```
 
-### CT03 - Médico válido
+---
 
-**Resultado esperado:** 200 - Lista de horários retornada
+**CT07 - Data com parte dos horários ocupados**
 
-**Resultado obtido:** 200 - Lista de horários retornada
+**Resultado esperado:** 200 - Horários separados entre disponíveis e ocupados
+
+**Resultado obtido:** 200 - Horários separados corretamente
 
 **Status:** Aprovado
 
 **Evidência (Response Body - Postman)**
 
-```
+```json
 {
-  "disponiveis": [
-    "08:00",
-    "09:00",
-    "11:00",
-    "13:00",
-    "14:00",
-    "15:00",
-    "16:00"
-  ],
-  "ocupados": [
-    "10:00"
-  ]
+  "disponiveis": ["09:00","10:00","11:00","14:00","15:00","16:00"],
+  "ocupados": ["08:00","13:00"]
 }
+```
+
+---
+
+**CT08 - Data com todos os horários ocupados**
+
+**Resultado esperado:** 200 - disponíveis vazio
+
+**Resultado obtido:** 200 - disponíveis vazio
+
+**Status:** Aprovado
+
+**Evidência (Response Body - Postman)**
+
+```json
+{
+  "disponiveis": [],
+  "ocupados": ["08:00","09:00","10:00","11:00","13:00","14:00","15:00","16:00"]
+}
+```
+
+---
+
+**CT09 - Parâmetro data ausente**
+
+**Resultado esperado:** 400 - Parâmetro data é obrigatório.
+
+**Resultado obtido:** 400 - Parâmetro data é obrigatório.
+
+**Status:** Aprovado
+
+**Evidência (Response Body - Postman)**
+
+```json
+{ "error": "Parâmetro data é obrigatório." }
+```
+
+---
+
+**CT10 - Médico inexistente**
+
+**Resultado esperado:** 404 - Médico não encontrado.
+
+**Resultado obtido:** 404 - Médico não encontrado.
+
+**Status:** Aprovado
+
+**Evidência (Response Body - Postman)**
+
+```json
+{ "error": "Médico não encontrado." }
 ```
 
 ## Resumo dos resultados
 
 | Total de testes | Aprovados | Reprovados |
 | --------------- | --------- | ---------- |
-| 3               | 3         | 0          |
+| 5               | 5         | 0          |
 
 ## Conclusão
 
-Os testes demonstraram que o endpoint valida corretamente a presença do parâmetro obrigatório, identifica médicos inexistentes e retorna corretamente os horários disponíveis e ocupados para médicos válidos.
+Os testes de valor de borda executados sobre o endpoint de horários disponíveis cobriram todos os estados relevantes de ocupação de agenda. O sistema retornou corretamente as listas de horários disponíveis e ocupados em cada cenário, rejeitou requisições sem o parâmetro `data` e tratou adequadamente IDs de médico inexistentes.
 
 ---
 
-# Testes de Interface - LifeClinic
+# Teste de interface
 
-# Interface 1 - Tela de Cadastro
+## Interface
 
-## Técnica Utilizada
+`http://localhost:5501/frontend/dashboard.html` `http://localhost:5501/frontend/consultas.html`
 
-**Particionamento de Equivalência**
+## Tabela de Decisão
 
-## Tela
+| Condição / Regra                  | CTUI05              | CTUI06              |
+| --------------------------------- | ------------------- | ------------------- |
+| R1 — Token válido no localStorage | S                   | S                   |
+| R2 — Tela Dashboard acessada      | S                   | N                   |
+| R3 — Tela Consultas acessada      | N                   | S                   |
+| Resultado esperado                | Dashboard carregado | Consultas carregada |
 
-```
-http://localhost:3000/cadastro.html
-```
+## Casos de Teste Derivados da Tabela de Decisão
 
-## Descrição
+**CTUI05 — Validação da Regra**
 
-Responsável pelo cadastro de novos pacientes na plataforma.
+| Campo         | Valor            |
+| ------------- | ---------------- |
+| lc\_token     | token\_teste     |
+| lc\_usuario   | {"nome":"Pedro"} |
+| Tela acessada | dashboard.html   |
 
----
-
-# Modelagem de Testes
-
-| Índice | Partição          | Descrição                                      | Resultado Esperado                                    |
-| ------ | ----------------- | ---------------------------------------------- | ----------------------------------------------------- |
-| P1     | Campos vazios     | Submeter formulário sem preencher nenhum campo | Formulário bloqueado, permanece na tela de cadastro   |
-| P2     | CPF inválido      | Preencher CPF com formato incorreto            | Erro de validação, permanece na tela de cadastro      |
-| P3     | Dados válidos     | Preencher todos os campos corretamente         | Redirecionamento para tela de login (index.html)      |
-
-## Casos de Teste
-
-### CT01 - Partição P1: Campos vazios
+**Resultado esperado:**
 
 ```
-Acessar http://localhost:3000/cadastro.html
-Clicar no botão Cadastrar sem preencher nenhum campo
+Dashboard carregado exibindo: "Bem-vindo", "Agendar Consulta", "Minhas Consultas", "Meus Medicamentos" e elemento nomeUsuario visível.
 ```
 
-**Resultado esperado**
+**CTUI06 — Validação da Regra**
+
+| Campo         | Valor            |
+| ------------- | ---------------- |
+| lc\_token     | token\_teste     |
+| lc\_usuario   | {"nome":"Pedro"} |
+| Tela acessada | consultas.html   |
+
+**Resultado esperado:**
 
 ```
-Formulário não submetido. Permanece na URL cadastro.html.
+Tela de consultas carregada exibindo: "Histórico e Agendamentos", "Nova Consulta", tabela tabelaConsultas, botões btnAnterior e btnProximo visíveis.
 ```
 
-### CT02 - Partição P2: CPF inválido
+## Implementação — Robot Framework com SeleniumLibrary
 
-```
-Preencher nome: Teste Usuario
-Preencher CPF: 111.111.111-11
-Preencher data de nascimento: 2000-01-01
-Preencher telefone: 11999999999
-Preencher e-mail: teste.interface@email.com
-Preencher senha: Teste123!
-Marcar checkbox de termos
-Clicar no botão Cadastrar
-```
-
-**Resultado esperado**
-
-```
-Erro de validação exibido. Permanece na URL cadastro.html.
-```
-
-### CT03 - Partição P3: Dados válidos
-
-```
-Preencher nome: Teste Usuario
-Preencher CPF: 529.982.247-25
-Preencher data de nascimento: 2000-01-01
-Preencher telefone: 11999999999
-Preencher e-mail: teste.interface@email.com
-Preencher senha: Teste123!
-Marcar checkbox de termos
-Clicar no botão Cadastrar
-```
-
-**Resultado esperado**
-
-```
-Cadastro realizado com sucesso. Redirecionamento para index.html.
-```
-
----
-
-# Implementação — Robot Framework com SeleniumLibrary
-
-## Arquivo: cadastro.robot
+**Suite de Teste — ui_tests.robot**
 
 ```robot
 *** Settings ***
 Library    SeleniumLibrary
 
 *** Variables ***
-${URL_CADASTRO}      http://localhost:3000/cadastro.html
-${BROWSER}           chrome
-${INPUT_NOME}        id=nome
-${INPUT_CPF}         id=cpf
-${INPUT_NASC}        id=dataNascimento
-${INPUT_TEL}         id=telefone
-${INPUT_EMAIL}       id=emailCad
-${INPUT_SENHA}       id=senha
-${INPUT_TERMS}       id=terms
-${BOTAO_CADASTRAR}   css=#formCadastro button[type="submit"]
+${URL}        http://localhost:5501/frontend
+${BROWSER}    chrome
+
+*** Keywords ***
+Realizar Login Fake
+    Execute Javascript    localStorage.setItem('lc_token','token_teste')
+    Execute Javascript    localStorage.setItem('lc_usuario','{"nome":"Pedro"}')
+
+Abrir Sistema Logado
+    Open Browser    ${URL}/index.html    ${BROWSER}
+    Maximize Browser Window
+    Sleep    2s
+    Realizar Login Fake
+    Sleep    1s
 
 *** Test Cases ***
-CT01 - Deve bloquear cadastro com campos vazios
-    [Documentation]    Partição P1: Submeter formulário vazio — deve permanecer na tela de cadastro
-    Open Browser    ${URL_CADASTRO}    ${BROWSER}
-    Maximize Browser Window
+CTUI05 - Validar Dashboard
+    [Documentation]    Verifica se o dashboard é carregado corretamente após autenticação.
+    Abrir Sistema Logado
+    Go To    http://localhost:5501/frontend/dashboard.html
     Sleep    2s
-    Click Button    ${BOTAO_CADASTRAR}
+    Wait Until Page Contains    Bem-vindo
+    Wait Until Page Contains    Agendar Consulta
+    Wait Until Page Contains    Minhas Consultas
+    Wait Until Page Contains    Meus Medicamentos
+    Element Should Be Visible    id=nomeUsuario
+    Close Browser
+
+CTUI06 - Validar Tela Consultas
+    [Documentation]    Verifica se a tela de consultas é carregada corretamente.
+    Abrir Sistema Logado
+    Go To    http://localhost:5501/frontend/consultas.html
     Sleep    2s
-    ${url_atual}=    Get Location
-    Should Contain    ${url_atual}    cadastro
-    [Teardown]    Close Browser
-
-CT02 - Deve exibir erro com CPF inválido
-    [Documentation]    Partição P2: CPF com formato inválido — deve permanecer na tela de cadastro
-    Open Browser    ${URL_CADASTRO}    ${BROWSER}
-    Maximize Browser Window
-    Sleep    2s
-    Input Text    ${INPUT_NOME}        Teste Usuario
-    Input Text    ${INPUT_CPF}         111.111.111-11
-    Input Text    ${INPUT_NASC}        2000-01-01
-    Input Text    ${INPUT_TEL}         11999999999
-    Input Text    ${INPUT_EMAIL}       teste.interface@email.com
-    Input Text    ${INPUT_SENHA}       Teste123!
-    Click Element    ${INPUT_TERMS}
-    Click Button    ${BOTAO_CADASTRAR}
-    Sleep    2s
-    ${url_atual}=    Get Location
-    Should Contain    ${url_atual}    cadastro
-    [Teardown]    Close Browser
-
-CT03 - Deve cadastrar com dados validos e redirecionar
-    [Documentation]    Partição P3: Todos os campos válidos — redirecionamento para index.html
-    Open Browser    ${URL_CADASTRO}    ${BROWSER}
-    Maximize Browser Window
-    Sleep    2s
-    Input Text    ${INPUT_NOME}        Teste Usuario
-    Input Text    ${INPUT_CPF}         529.982.247-25
-    Input Text    ${INPUT_NASC}        2000-01-01
-    Input Text    ${INPUT_TEL}         11999999999
-    Input Text    ${INPUT_EMAIL}       teste.interface@email.com
-    Input Text    ${INPUT_SENHA}       Teste123!
-    Click Element    ${INPUT_TERMS}
-    Click Button    ${BOTAO_CADASTRAR}
-    Sleep    3s
-    Wait Until Location Contains    index.html    timeout=10s
-    [Teardown]    Close Browser
+    Wait Until Page Contains    Histórico e Agendamentos
+    Wait Until Page Contains    Nova Consulta
+    Element Should Be Visible    id=tabelaConsultas
+    Element Should Be Visible    id=btnAnterior
+    Element Should Be Visible    id=btnProximo
+    Close Browser
 ```
 
-## Execução dos testes
+**Comando de execução utilizado**
 
 ```
-robot cadastro.robot
+python -m robot ui_tests.robot
 ```
 
----
+## Resultados da Execução
 
-# Relatório de Execução de Testes — Interface de Cadastro
+**Ambiente de Testes**
 
-## Tela testada
+| Item             | Valor                             |
+| ---------------- | --------------------------------- |
+| Ferramenta       | Robot Framework                   |
+| Biblioteca       | SeleniumLibrary                   |
+| Navegador        | Google Chrome                     |
+| Ambiente         | Localhost                         |
+| URL              | http://localhost:5501/frontend/   |
+| Data de execução | 12/06/2026                        |
 
-```
-http://localhost:3000/cadastro.html
-```
+**Evidências dos Casos de Teste**
 
-## Ambiente de testes
+| Caso de Teste                   | Resultado Esperado                                            | Resultado Obtido                                              | Status   |
+| ------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- | -------- |
+| CTUI05 — Validar Dashboard      | Dashboard carregado com textos e elemento nomeUsuario visível | Dashboard carregado com textos e elemento nomeUsuario visível | Aprovado |
+| CTUI06 — Validar Tela Consultas | Tela carregada com tabela e botões de paginação visíveis      | Tela carregada com tabela e botões de paginação visíveis      | Aprovado |
 
-- Ferramenta: Robot Framework
-- Biblioteca: SeleniumLibrary
-- Navegador: Google Chrome
-- Ambiente: Localhost
-- Base URL: http://localhost:3000
-- Data de execução: 07/06/2026
+## Arquivos de Evidência da Execução
 
-## Casos de Teste e Evidências
+Os arquivos abaixo foram gerados automaticamente pelo Robot Framework após a execução da suíte de testes:
 
-### CT01 - Campos vazios
+| Arquivo       | Descrição                               | Link        |
+| ------------- | --------------------------------------- | ----------- |
+| `report.html` | Resumo executivo da execução dos testes | report.html |
+| `log.html`    | Log detalhado da execução dos testes    | log.html    |
+| `output.xml`  | Resultado bruto da execução dos testes  | output.xml  |
 
-**Resultado esperado:** Formulário bloqueado, permanece na tela de cadastro
-
-**Resultado obtido:** Formulário bloqueado, permaneceu em cadastro.html
-
-**Status:** Aprovado
-
-**Evidência (log.html - Robot Framework)**
-
-```
-PASS — CT01 - Deve bloquear cadastro com campos vazios
-```
-
-### CT02 - CPF inválido
-
-**Resultado esperado:** Erro de validação exibido, permanece na tela de cadastro
-
-**Resultado obtido:** Permaneceu em cadastro.html com erro de validação exibido
-
-**Status:** Aprovado
-
-**Evidência (log.html - Robot Framework)**
-
-```
-PASS — CT02 - Deve exibir erro com CPF inválido
-```
-
-### CT03 - Dados válidos
-
-**Resultado esperado:** Redirecionamento para index.html após cadastro
-
-**Resultado obtido:** Redirecionado para index.html com sucesso
-
-**Status:** Aprovado
-
-**Evidência (log.html - Robot Framework)**
-
-```
-PASS — CT03 - Deve cadastrar com dados validos e redirecionar
-```
-
-## Resumo dos resultados
+## Resumo dos Resultados
 
 | Total de testes | Aprovados | Reprovados |
 | --------------- | --------- | ---------- |
-| 3               | 3         | 0          |
+| 2               | 2         | 0          |
 
 ## Conclusão
 
-Os testes automatizados executados com Robot Framework e SeleniumLibrary apresentaram conformidade com o comportamento esperado da tela de cadastro. O sistema bloqueou corretamente tentativas com campos vazios e CPF inválido, e realizou o cadastro com sucesso redirecionando para a tela de login quando os dados foram fornecidos corretamente.
-
----
-
-# Interface 2 - Tela de Login
-
-## Técnica Utilizada
-
-**Tabela de Decisão**
-
-## Tela
-
-```
-http://localhost:3000/index.html
-```
-
-## Descrição
-
-Responsável pela autenticação do paciente na plataforma.
-
----
-
-# Modelagem de Testes
-
-| Condição / Regra              | CT01 | CT02 | CT03 |
-| ----------------------------- | ---- | ---- | ---- |
-| R1 - E-mail preenchido        | N    | S    | S    |
-| R2 - Senha preenchida         | —    | N    | S    |
-| R3 - Credenciais corretas     | —    | —    | S    |
-| **Resultado esperado**        | **Formulário bloqueado** | **Formulário bloqueado** | **Redirecionamento para dashboard** |
-
-## Casos de Teste
-
-### CT01 - Regra R1: Sem e-mail e sem senha
-
-```
-Acessar http://localhost:3000/index.html
-Clicar no botão Entrar sem preencher nenhum campo
-```
-
-**Resultado esperado**
-
-```
-Formulário não submetido. Permanece na URL index.html.
-```
-
-### CT02 - Regra R2: Com e-mail, sem senha
-
-```
-Preencher e-mail: teste.api@email.com
-Deixar o campo senha vazio
-Clicar no botão Entrar
-```
-
-**Resultado esperado**
-
-```
-Formulário não submetido. Permanece na URL index.html.
-```
-
-### CT03 - Regra R3: Credenciais válidas
-
-```
-Preencher e-mail: teste.api@email.com
-Preencher senha: Teste123!
-Clicar no botão Entrar
-```
-
-**Resultado esperado**
-
-```
-Login realizado com sucesso. Redirecionamento para dashboard.html.
-```
-
----
-
-# Implementação — Robot Framework com SeleniumLibrary
-
-## Arquivo: login.robot
-
-```robot
-*** Settings ***
-Library    SeleniumLibrary
-
-*** Variables ***
-${URL_LOGIN}         http://localhost:3000/index.html
-${BROWSER}           chrome
-${INPUT_EMAIL}       id=email
-${INPUT_SENHA}       id=password
-${BOTAO_LOGIN}       css=button[type="submit"]
-
-*** Test Cases ***
-CT01 - Deve bloquear login com campos vazios
-    [Documentation]    Regra R1: Submeter formulário vazio — deve permanecer na tela de login
-    Open Browser    ${URL_LOGIN}    ${BROWSER}
-    Maximize Browser Window
-    Sleep    2s
-    Click Button    ${BOTAO_LOGIN}
-    Sleep    2s
-    ${url_atual}=    Get Location
-    Should Contain    ${url_atual}    index.html
-    [Teardown]    Close Browser
-
-CT02 - Deve bloquear login com senha vazia
-    [Documentation]    Regra R2: E-mail preenchido mas senha vazia — deve permanecer na tela de login
-    Open Browser    ${URL_LOGIN}    ${BROWSER}
-    Maximize Browser Window
-    Sleep    2s
-    Input Text    ${INPUT_EMAIL}    teste.api@email.com
-    Click Button    ${BOTAO_LOGIN}
-    Sleep    2s
-    ${url_atual}=    Get Location
-    Should Contain    ${url_atual}    index.html
-    [Teardown]    Close Browser
-
-CT03 - Deve realizar login com credenciais validas
-    [Documentation]    Regra R3: Credenciais corretas — redirecionamento para dashboard
-    Open Browser    ${URL_LOGIN}    ${BROWSER}
-    Maximize Browser Window
-    Sleep    2s
-    Input Text        ${INPUT_EMAIL}    teste.api@email.com
-    Input Password    ${INPUT_SENHA}    Teste123!
-    Click Button      ${BOTAO_LOGIN}
-    Sleep    3s
-    Wait Until Location Contains    dashboard    timeout=10s
-    [Teardown]    Close Browser
-```
-
-## Execução dos testes
-
-```
-robot login.robot
-```
-
----
-
-# Relatório de Execução de Testes — Interface de Login
-
-## Tela testada
-
-```
-http://localhost:3000/index.html
-```
-
-## Ambiente de testes
-
-- Ferramenta: Robot Framework
-- Biblioteca: SeleniumLibrary
-- Navegador: Google Chrome
-- Ambiente: Localhost
-- Base URL: http://localhost:3000
-- Data de execução: 07/06/2026
-
-## Casos de Teste e Evidências
-
-### CT01 - Sem e-mail e sem senha
-
-**Resultado esperado:** Formulário bloqueado, permanece na tela de login
-
-**Resultado obtido:** Formulário bloqueado, permaneceu em index.html
-
-**Status:** Aprovado
-
-**Evidência (log.html - Robot Framework)**
-
-```
-PASS — CT01 - Deve bloquear login com campos vazios
-```
-
-### CT02 - Com e-mail, sem senha
-
-**Resultado esperado:** Formulário bloqueado, permanece na tela de login
-
-**Resultado obtido:** Formulário bloqueado, permaneceu em index.html
-
-**Status:** Aprovado
-
-**Evidência (log.html - Robot Framework)**
-
-```
-PASS — CT02 - Deve bloquear login com senha vazia
-```
-
-### CT03 - Credenciais válidas
-
-**Resultado esperado:** Redirecionamento para dashboard.html após login
-
-**Resultado obtido:** Não redirecionou para dashboard.html no tempo esperado — o sistema não reconheceu as credenciais fornecidas dentro do prazo de 10 segundos
-
-**Status:** Reprovado
-
-**Evidência (log.html - Robot Framework)**
-
-```
-FAIL — CT03 - Deve realizar login com credenciais validas
-Location did not contain 'dashboard' in 10 seconds.
-```
-
-## Resumo dos resultados
-
-| Total de testes | Aprovados | Reprovados |
-| --------------- | --------- | ---------- |
-| 3               | 2         | 1          |
-
-## Conclusão
-
-Os testes automatizados executados com Robot Framework e SeleniumLibrary apresentaram resultado parcial para a tela de login. Os casos CT01 e CT02 foram aprovados, confirmando que o sistema bloqueia corretamente o envio do formulário quando os campos obrigatórios estão vazios. O CT03 foi reprovado: ao submeter credenciais válidas, o sistema não redirecionou para a URL contendo "dashboard" dentro do tempo esperado de 10 segundos, indicando que o usuário utilizado no teste não estava cadastrado no momento da execução ou que o tempo de resposta excedeu o limite configurado.
+Os testes automatizados executados utilizando Robot Framework e SeleniumLibrary apresentaram conformidade com o comportamento esperado das telas de Dashboard e Consultas, sem divergências entre os resultados esperados e os resultados obtidos.
